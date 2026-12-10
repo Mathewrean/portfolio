@@ -3,15 +3,85 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta http-equiv="refresh" content="0;url=admin.html?panel=writeups" />
   <meta name="robots" content="noindex,nofollow" />
-  <title>Writeups moved · Mathewrean</title>
+  <title>Writeups Studio · Mathewrean</title>
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https: data:; connect-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,640&family=IBM+Plex+Mono:wght@400;500&family=Outfit:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="assets/css/main.css" />
+  <link rel="stylesheet" href="assets/css/writeups.css" />
+  <link rel="stylesheet" href="assets/css/theme.css" />
+  <link rel="stylesheet" href="assets/css/studio.css" />
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/marked/9.1.6/marked.min.js"></script>
+  <script defer src="assets/js/studio.js"></script>
 </head>
-<body>
-  <main>
-    <h1>Writeups are managed from the admin page</h1>
-    <p>The public portfolio is read-only. Continue to the admin writeups panel to edit content.</p>
-    <a href="admin.html?panel=writeups">Continue to admin</a>
+<body class="studio-page" data-theme="light">
+  <header class="studio-topbar">
+    <a class="studio-back" href="admin.html?panel=writeups">← Back to writeups</a>
+    <div class="studio-brand">
+      <span class="studio-kicker">Local draft workspace</span>
+      <h1>Writeups Studio</h1>
+    </div>
+    <div class="studio-top-actions">
+      <span id="saveStatus" class="save-status" role="status">Loading draft…</span>
+      <button id="themeToggle" class="floating-theme-toggle" type="button" aria-label="Toggle dark and light mode">◐</button>
+    </div>
+  </header>
+
+  <main class="studio-shell">
+    <section class="story-heading" aria-label="Writeup details">
+      <input id="storyTitle" class="story-title" type="text" maxlength="160" placeholder="Give this story a title" aria-label="Writeup title" />
+      <div class="story-details">
+        <label>Category
+          <select id="storyCategory"></select>
+        </label>
+        <label>Tags
+          <input id="storyTags" type="text" placeholder="Forensics, SMB, detection" />
+        </label>
+        <label>Short introduction
+          <input id="storyExcerpt" type="text" maxlength="220" placeholder="What should a reader take away?" />
+        </label>
+      </div>
+    </section>
+
+    <div class="studio-toolbar-row">
+      <div class="studio-toolbar" role="toolbar" aria-label="Markdown formatting">
+        <button type="button" data-format="bold" aria-label="Bold">Bold</button>
+        <button type="button" data-format="italic" aria-label="Italic">Italic</button>
+        <span class="toolbar-divider" aria-hidden="true"></span>
+        <button type="button" data-format="heading">Heading</button>
+        <button type="button" data-format="list">List</button>
+        <button type="button" data-format="quote">Quote</button>
+        <button type="button" data-format="code">Code block</button>
+      </div>
+      <div class="view-switch" role="group" aria-label="Editor view">
+        <button type="button" class="active" data-editor-view="split">Write + preview</button>
+        <button type="button" data-editor-view="write">Write</button>
+        <button type="button" data-editor-view="preview">Preview</button>
+      </div>
+    </div>
+
+    <section class="writing-desk" id="writingDesk" aria-label="Write your story">
+      <div class="writing-pane">
+        <div class="pane-heading"><span>YOUR DRAFT</span><span id="wordCount">0 words</span></div>
+        <textarea id="storyBody" spellcheck="true" placeholder="Start with what happened. Add a heading with ##, then write naturally. Use the toolbar for formatting." aria-label="Writeup body in Markdown"></textarea>
+      </div>
+      <div class="preview-pane">
+        <div class="pane-heading"><span>READER PREVIEW</span><span id="readingTime">1 min read</span></div>
+        <article id="storyPreview" class="studio-preview"></article>
+      </div>
+    </section>
+
+    <footer class="studio-footer">
+      <p>Drafts stay in this browser until exported. Exported files must be added to the site repository to publish.</p>
+      <div class="studio-footer-actions">
+        <button id="saveDraft" class="btn" type="button">Save draft</button>
+        <button id="publishFiles" class="btn btn-primary" type="button">Export for publishing</button>
+      </div>
+    </footer>
+    <p id="studioMessage" class="studio-message" role="status" aria-live="polite"></p>
   </main>
 </body>
 </html>

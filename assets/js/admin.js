@@ -922,7 +922,7 @@ function renderWriteupAdmin(writeups) {
       <strong>${safe(item.title)}</strong>
       <p>${safe(item.category)} · ${safe(item.date || '')}</p>
       <div class="toolbar">
-        <button type="button" class="btn" data-writeup-edit="${index}">Edit</button>
+        <a class="btn" href="studio.html?slug=${encodeURIComponent(item.slug)}">Open in studio</a>
         <button type="button" class="btn" data-writeup-delete="${index}">Delete</button>
         <a class="btn" href="writeup.html?slug=${encodeURIComponent(item.slug)}" target="_blank" rel="noopener">View</a>
       </div>
@@ -962,7 +962,19 @@ async function loadCurrentAdminData() {
   }));
   const data = Object.fromEntries(loaded);
   const saved = localStorage.getItem(LOCAL_ADMIN_DRAFT_KEY);
-  return saved ? { ...data, ...JSON.parse(saved) } : data;
+  if (!saved) return data;
+  const draft = JSON.parse(saved);
+  if (draft.writeups?.items) {
+    const merged = new Map(data.writeups.items.map((entry) => [entry.slug, entry]));
+    for (const entry of draft.writeups.items) merged.set(entry.slug, entry);
+    for (const slug of draft.writeupRemovals || []) merged.delete(slug);
+    draft.writeups = {
+      ...data.writeups,
+      categories: [...new Set([...data.writeups.categories, ...(draft.writeups.categories || [])])],
+      items: [...merged.values()],
+    };
+  }
+  return { ...data, ...draft };
 }
 
 function initCurrentAdmin() {
@@ -1072,121 +1084,33 @@ function initCurrentAdmin() {
       title: text(form, 'title'), caption: text(form, 'caption'), date: text(form, 'date'),
     }));
 
-    const writeupForm = $('writeupForm');
-    const categories = data.writeups.categories || [];
-    $('writeupCategory').innerHTML = `<option value="">Select category</option>${categories
-      .map((category) => `<option value="${safe(category)}">${safe(category)}</option>`).join('')}`;
-
-    const resetWriteupForm = () => {
-      writeupForm.reset();
-      $('writeupOriginalSlug').value = '';
-      $('writeupSlug').value = '';
-      $('writeupDate').value = new Date().toISOString().slice(0, 10);
-      $('writeupCategory').value = categories[0] || '';
-    };
-
-    $('writeupTitle').addEventListener('input', () => {
-      if (!$('writeupOriginalSlug').value) {
-        $('writeupSlug').value = $('writeupTitle').value.toLowerCase()
-          .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60).replace(/-$/g, '');
+    $('exportWriteupCatalog').addEventListener('click', async () => {
+      try {
+        const response = await fetch('data/writeups.json', { cache: 'no-store' });
+        if (!response.ok) throw new Error('Could not refresh the public writeup catalog.');
+        const latest = await response.json();
+        const removals = new Set(data.writeupRemovals || []);
+        latest.items = latest.items.filter((entry) => !removals.has(entry.slug));
+        exportWriteupCatalog(latest);
+        toast('Exported the current public catalog with explicitly removed entries excluded. Export new writeups from the studio.');
+      } catch (error) {
+        toast(error.message + ' Nothing was exported.', 'error');
       }
     });
-
-    const saveWriteup = () => {
-      const formData = new FormData(writeupForm);
-      const originalSlug = text(formData, 'original_slug');
-      const title = text(formData, 'title');
-      const slug = originalSlug || text(formData, 'slug');
-      const body = String(formData.get('body') || '').trim();
-      if (!title || !slug || !body) {
-        toast('Add a title and Markdown body before saving.', 'error');
-        return null;
-      }
-
-      const items = data.writeups.items || (data.writeups.items = []);
-      const existingIndex = items.findIndex((item) => item.slug === originalSlug);
-      const existing = existingIndex >= 0 ? items[existingIndex] : null;
-      const entry = {
-        ...existing,
-        slug,
-        title,
-        category: text(formData, 'category'),
-        tags: text(formData, 'tags').split(',').map((tag) => tag.trim()).filter(Boolean),
-        difficulty: text(formData, 'difficulty') || 'Notes',
-        date: text(formData, 'date'),
-        excerpt: text(formData, 'excerpt'),
-        md_path: `content/writeups/${slug}.md`,
-        reading_minutes: Math.max(1, Math.ceil(body.split(/\s+/).length / 180)),
-      };
-      if (existingIndex >= 0) items[existingIndex] = entry;
-      else items.unshift(entry);
-      if (entry.category && !categories.includes(entry.category)) {
-        categories.push(entry.category);
-        data.writeups.categories = categories;
-        $('writeupCategory').innerHTML = `<option value="">Select category</option>${categories
-          .map((category) => `<option value="${safe(category)}">${safe(category)}</option>`).join('')}`;
-      }
-      persist();
-      resetWriteupForm();
-      return { entry, body };
-    };
-
-    writeupForm.addEventListener('submit', (event) => {
-      event.preventDefault();
-      if (saveWriteup()) toast('Writeup draft saved in this browser.');
-    });
-
-    $('exportWriteup').addEventListener('click', () => {
-      const saved = saveWriteup();
-      if (!saved) return;
-      downloadWriteupFile(`${saved.entry.slug}.md`, saved.body, 'text/markdown;charset=utf-8');
-      exportWriteupCatalog(data.writeups);
-      toast('Downloaded the Markdown, catalog, and sitemap. Add them to the site repository to publish.');
-    });
-
-    $('exportWriteupCatalog').addEventListener('click', () => {
-      exportWriteupCatalog(data.writeups);
-      toast('Downloaded the catalog and sitemap.');
-    });
-
-    $('resetWriteup').addEventListener('click', resetWriteupForm);
 
     $('writeupPreview').addEventListener('click', async (event) => {
-      const button = event.target.closest('button[data-writeup-edit],button[data-writeup-delete]');
+      const button = event.target.closest('button[data-writeup-delete]');
       if (!button) return;
-      const index = Number(button.dataset.writeupEdit ?? button.dataset.writeupDelete);
+      const index = Number(button.dataset.writeupDelete);
       const item = data.writeups.items[index];
       if (!item) return;
 
-      if (button.hasAttribute('data-writeup-delete')) {
-        if (!confirm(`Remove "${item.title}" from this browser draft?`)) return;
-        data.writeups.items.splice(index, 1);
-        persist();
-        toast('Removed from the browser draft. Export the catalog to publish the change.');
-        return;
-      }
-
-      $('writeupOriginalSlug').value = item.slug;
-      $('writeupTitle').value = item.title || '';
-      $('writeupSlug').value = item.slug || '';
-      $('writeupCategory').value = item.category || '';
-      $('writeupDifficulty').value = item.difficulty || '';
-      $('writeupDate').value = item.date || '';
-      $('writeupTags').value = (item.tags || []).join(', ');
-      $('writeupExcerpt').value = item.excerpt || '';
-      $('writeupBody').value = '';
-      try {
-        const response = await fetch(item.md_path);
-        if (!response.ok) throw new Error(`Could not load ${item.md_path} (${response.status})`);
-        $('writeupBody').value = await response.text();
-      } catch (error) {
-        console.error('[Admin] Could not load writeup Markdown:', error);
-        toast('Could not load this writeup Markdown. Check the browser console.', 'error');
-      }
-      $('writeupTitle').focus();
+      if (!confirm(`Remove "${item.title}" from this browser draft?`)) return;
+      data.writeups.items.splice(index, 1);
+      data.writeupRemovals = [...new Set([...(data.writeupRemovals || []), item.slug])];
+      persist();
+      toast('Removed from the browser draft. Export the catalog to publish the change.');
     });
-
-    resetWriteupForm();
   }).catch((error) => {
     console.error('[Admin] Could not load local portfolio data:', error);
     toast(error.message, 'error');

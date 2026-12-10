@@ -1,5 +1,17 @@
 [
   {
+    "title": "One Wi-Fi Radio, Two Jobs: Building a Linux Hotspot That Survives a Reboot",
+    "description": "A Kali case study on running Wi-Fi and a hotspot on one radio, diagnosing a DNS conflict, and setting up automatic startup with NetworkManager and systemd.",
+    "tags": [
+      "Linux",
+      "Networking",
+      "systemd"
+    ],
+    "md_path": "content/research/linux-concurrent-wifi-hotspot.md",
+    "writeup_slug": "linux-concurrent-wifi-hotspot",
+    "date": "2026-12-10"
+  },
+  {
     "title": "Threat Model for JOOUST ERP",
     "description": "Documented data flows, trust zones, and priority mitigations for IAM, logging, and segmentation across the campus ERP stack.",
     "tags": ["Threat Modeling", "ERP", "Mitigations"],

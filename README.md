@@ -27,7 +27,7 @@ Then point your browser at `http://localhost:4173/index.html`. Browsers require 
 
 ## Admin editing
 
-Use `admin.html` to edit portfolio content, including writeups. The public portfolio and writeup pages are read-only. Admin changes are saved as drafts in that browser's local storage; they do not modify repository files or publish automatically. For writeups, use **Download Markdown + catalog + sitemap**, then add the Markdown file under `/content/writeups` and replace `/data/writeups.json` and `/sitemap.xml` in the repository.
+Use `admin.html` to edit portfolio content, including writeups. Open the **Writeups** panel and choose **Start a new writeup** or **Open in studio**. The writing studio provides a Markdown canvas, formatting shortcuts, and a live reader preview. The public portfolio and writeup pages are read-only. Admin changes are saved as drafts in that browser's local storage; they do not modify repository files or publish automatically. In the studio, choose **Export for publishing**, then place the downloaded Markdown at the path shown by the studio and replace `/data/writeups.json` and `/sitemap.xml` in the repository. The studio page itself is public; drafts are stored only in the current browser. Studio exports refresh the public catalog and include only the current writeup, not other local drafts.
 
 ## Challenge & research modals
 
@@ -109,7 +109,7 @@ After every add/edit/delete, the admin panel re-fetches the affected JSON and re
 
 ## Writeups
 
-Public notes live in `data/writeups.json` and `content/writeups/`. Each card links to `writeup.html?slug=...`, which is the URL to share. Create and edit notes from the **Writeups** panel in `admin.html`; there are no write/edit controls on the public pages.
+Public notes live in `data/writeups.json` and `content/writeups/`. Each card links to `writeup.html?slug=...`, which is the URL to share. Start and edit notes in the **Writeups Studio** linked from the **Writeups** panel in `admin.html`; there are no write/edit controls on the public pages.
 
 - Categories, search, and sort (newest, reads, stars, reactions)
 - Fenced `bash` / `shell` blocks render as terminals with copy

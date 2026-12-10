@@ -6,14 +6,112 @@
     "CTFZone",
     "Research",
     "Stories",
-    "Blue Team"
+    "Blue Team",
+    "CyberShujaa"
   ],
   "items": [
+    {
+      "slug": "cybershujaa-aws-console-signin-investigation",
+      "title": "Investigating Suspicious AWS Console Sign-ins with CloudTrail and Athena",
+      "tags": [
+        "AWS",
+        "CloudTrail",
+        "Athena",
+        "IAM"
+      ],
+      "excerpt": "How I separated a noisy wave of console sign-in attempts from the one successful event that mattered.",
+      "reading_minutes": 4,
+      "category": "CyberShujaa",
+      "difficulty": "Lab notes",
+      "date": "2026-12-10",
+      "md_path": "content/writeups/cybershujaa-aws-console-signin-investigation.md"
+    },
+    {
+      "slug": "cybershujaa-keep-secrets-out-of-git",
+      "title": "Keeping Secrets Out of Git: Catching a Credential Before Commit",
+      "tags": [
+        "Git",
+        "Secrets Management",
+        "Secure Development"
+      ],
+      "excerpt": "A staged private file is not yet in history. I used that distinction to keep a lab credential out of the delivery.",
+      "reading_minutes": 3,
+      "category": "CyberShujaa",
+      "difficulty": "Lab notes",
+      "date": "2026-12-10",
+      "md_path": "content/writeups/cybershujaa-keep-secrets-out-of-git.md"
+    },
+    {
+      "slug": "cybershujaa-security-hub-s3-posture",
+      "title": "From Security Hub Finding to S3 Exposure",
+      "tags": [
+        "AWS",
+        "Security Hub",
+        "S3",
+        "Cloud Posture"
+      ],
+      "excerpt": "Reading a cloud posture alert, checking the evidence behind it, and documenting what least-privilege access couldn’t prove.",
+      "reading_minutes": 3,
+      "category": "CyberShujaa",
+      "difficulty": "Lab notes",
+      "date": "2026-12-10",
+      "md_path": "content/writeups/cybershujaa-security-hub-s3-posture.md"
+    },
+    {
+      "slug": "cybershujaa-kms-key-dependency-mapping",
+      "title": "What Breaks If This KMS Key Is Disabled?",
+      "tags": [
+        "AWS",
+        "KMS",
+        "Audit",
+        "Risk"
+      ],
+      "excerpt": "I mapped one key to three AWS services and used the inventory to reason about the impact of key changes.",
+      "reading_minutes": 3,
+      "category": "CyberShujaa",
+      "difficulty": "Lab notes",
+      "date": "2026-12-10",
+      "md_path": "content/writeups/cybershujaa-kms-key-dependency-mapping.md"
+    },
+    {
+      "slug": "cybershujaa-site-to-site-ipsec-verification",
+      "title": "Proving a Site-to-Site IPsec Tunnel Is Encrypting the Right Traffic",
+      "tags": [
+        "Networking",
+        "IPsec",
+        "Packet Tracer"
+      ],
+      "excerpt": "A successful ping proves reachability. The IPsec counters showed whether the selected traffic was encrypted.",
+      "reading_minutes": 3,
+      "category": "CyberShujaa",
+      "difficulty": "Lab notes",
+      "date": "2026-12-10",
+      "md_path": "content/writeups/cybershujaa-site-to-site-ipsec-verification.md"
+    },
+    {
+      "slug": "linux-concurrent-wifi-hotspot",
+      "title": "One Wi-Fi Radio, Two Jobs: Building a Linux Hotspot That Survives a Reboot",
+      "category": "Research",
+      "tags": [
+        "Linux",
+        "Networking",
+        "systemd"
+      ],
+      "difficulty": "Guide",
+      "date": "2026-12-10",
+      "excerpt": "A Kali case study on running Wi-Fi and a hotspot on one radio, diagnosing a DNS conflict, and setting up automatic startup with NetworkManager and systemd.",
+      "md_path": "content/research/linux-concurrent-wifi-hotspot.md",
+      "reading_minutes": 9
+    },
     {
       "slug": "lame",
       "title": "Lame — SMB notes",
       "category": "HackTheBox",
-      "tags": ["Linux", "Boot2Root", "SMB"],
+      "tags": [
+        "Linux",
+        "Boot2Root",
+        "SMB"
+      ],
       "difficulty": "Easy",
       "date": "2025-03-04",
       "excerpt": "Enumeration notes for the Lame lab: service discovery, share review, and how the commands are shown.",
@@ -25,7 +123,10 @@
       "slug": "fawn",
       "title": "Fawn — anonymous FTP",
       "category": "HackTheBox",
-      "tags": ["FTP", "Enumeration"],
+      "tags": [
+        "FTP",
+        "Enumeration"
+      ],
       "difficulty": "Easy",
       "date": "2026-02-26",
       "excerpt": "A short lab note on spotting a misconfigured FTP service and recording the session cleanly.",
@@ -37,7 +138,11 @@
       "slug": "siem-drill",
       "title": "SIEM drill & analytics",
       "category": "Blue Team",
-      "tags": ["SIEM", "Wazuh", "Splunk"],
+      "tags": [
+        "SIEM",
+        "Wazuh",
+        "Splunk"
+      ],
       "difficulty": "Notes",
       "date": "2025-11-26",
       "excerpt": "What I kept from the Cyber Chief Circle drill across Arkime, Wazuh, and Splunk.",
@@ -48,7 +153,10 @@
       "slug": "threat-model-erp",
       "title": "Threat model for a campus ERP",
       "category": "Research",
-      "tags": ["Threat modeling", "IAM"],
+      "tags": [
+        "Threat modeling",
+        "IAM"
+      ],
       "difficulty": "Notes",
       "date": "2025-05-01",
       "excerpt": "Trust zones, data flows, and the mitigations I would prioritize first.",
@@ -59,7 +167,9 @@
       "slug": "why-i-left-medium",
       "title": "Why these notes live here",
       "category": "Stories",
-      "tags": ["Writing"],
+      "tags": [
+        "Writing"
+      ],
       "difficulty": "Story",
       "date": "2026-08-24",
       "excerpt": "Medium kept gating lab notes. This page is the replacement: categories, terminals, and a link that stays mine.",

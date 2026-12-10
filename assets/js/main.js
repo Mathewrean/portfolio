@@ -318,11 +318,13 @@ function renderGallery(items) {
 function renderResearch(entries) {
   try {
     selectors.researchList.innerHTML = entries.map((entry) => `
-    <article class="card research-card" data-md="${entry.md_path}">
+    <article class="card research-card">
       <h3>${entry.title}</h3>
       <p>${entry.description}</p>
       <p class="meta">${entry.tags.join(', ')} • ${entry.date}</p>
-      <button class="btn" data-md="${entry.md_path}">Read more</button>
+      ${entry.writeup_slug
+        ? `<a class="btn" href="writeup.html?slug=${encodeURIComponent(entry.writeup_slug)}">Read article</a>`
+        : `<button class="btn" data-md="${entry.md_path}">Read more</button>`}
     </article>
   `).join('');
     selectors.researchList.querySelectorAll('[data-md]').forEach((button) => {
