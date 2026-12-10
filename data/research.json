@@ -1,6 +1,6 @@
 [
   {
-    "title": "One Wi-Fi Radio, Two Jobs: Building a Linux Hotspot That Survives a Reboot",
+    "title": "One Wi-Fi Radio, Two Jobs: Running Wi-Fi and a Hotspot Together on Linux",
     "description": "A Kali case study on running Wi-Fi and a hotspot on one radio, diagnosing a DNS conflict, and setting up automatic startup with NetworkManager and systemd.",
     "tags": [
       "Linux",

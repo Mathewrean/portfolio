@@ -90,7 +90,7 @@
     },
     {
       "slug": "linux-concurrent-wifi-hotspot",
-      "title": "One Wi-Fi Radio, Two Jobs: Building a Linux Hotspot That Survives a Reboot",
+      "title": "One Wi-Fi Radio, Two Jobs: Running Wi-Fi and a Hotspot Together on Linux",
       "category": "Research",
       "tags": [
         "Linux",

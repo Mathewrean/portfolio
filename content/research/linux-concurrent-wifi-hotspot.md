@@ -1,8 +1,8 @@
-# One Wi‑Fi Radio, Two Jobs: Building a Linux Hotspot That Survives a Reboot
+# One Wi‑Fi Radio, Two Jobs: Running Wi-Fi and a Hotspot Together on Linux
 
 My laptop could browse over Wi‑Fi, but the phone connected to its hotspot could not. Later the hotspot stopped coming up at all. The first clue was in the service log: the hotspot could create an access-point interface, but its DNS service could not bind to the gateway address. That looked like a wireless failure from the phone. It was actually a local service conflict.
 
-This is the story of how I separated those failures, plus a clean implementation that uses NetworkManager for address sharing and systemd for boot startup. The reference setup is for a Debian-family system such as Kali, an authorised 2.4 GHz uplink, and an adapter that actually supports concurrent station and AP mode.
+This is the story of how I separated those failures, what my Kali laptop actually runs, and a clean alternative that uses NetworkManager for address sharing and systemd for boot startup. The reference setup is for a Debian-family system such as Kali, an authorised 2.4 GHz uplink, and an adapter that actually supports concurrent station and AP mode.
 
 ## How one radio can do both jobs
 
@@ -14,6 +14,29 @@ Upstream router → wlan0 (station) → Linux routing / NAT
 ```
 
 On a single-channel adapter, both interfaces must stay on the upstream channel. If the router changes channel or the laptop roams to a different AP, clients may briefly disconnect. An Ethernet uplink or a second Wi‑Fi adapter separates those jobs and is the better choice if availability matters.
+
+## What actually runs on my Kali laptop
+
+My installed setup still uses **`create_ap`**, not the NetworkManager-only example below. NetworkManager manages the upstream Wi-Fi on `wlan0`; `wifi-hotspot.service` launches `/usr/bin/create_ap`. The shell script can appear as `bash` in a process list. Its child `hostapd` handles the access point, and `dnsmasq` provides local addressing and DNS. The AP appears as `ap0`. I verified that the two Wi-Fi roles were active together on channel 3.
+
+The changes went into the service configuration and companion scripts. The service runs `wifi-hotspot-stabilize.sh` before launching `create_ap`, and systemd retries failures with a five-second delay. `wifi-hotspot-watchdog.timer` triggers its health check about every 30 seconds. Both units are enabled at boot. I verified the running service, the active AP and earlier client browsing; I did not force a reboot or blackout.
+
+**Terminal · check the installed setup without restarting it**
+
+```console
+systemctl is-enabled wifi-hotspot.service wifi-hotspot-watchdog.timer
+systemctl show wifi-hotspot.service -p ActiveState -p SubState -p NRestarts
+systemctl show wifi-hotspot.service -p ExecStart --value | grep -oE 'path=[^ ;}]+'
+systemctl list-timers --all wifi-hotspot-watchdog.timer --no-pager
+iw dev
+journalctl -b -u wifi-hotspot.service --no-pager | grep -E 'AP-ENABLED|FAILED to start up|Address already in use'
+```
+
+The filtered `ExecStart` check prints only the launcher path. Don’t share the full local unit or command line if it contains the hotspot password.
+
+## Alternative: a clean NetworkManager-only setup
+
+The steps below are a separate implementation for a machine that **isn’t** already running `create_ap`. Don’t enable both approaches on the same AP interface.
 
 ## 1. Check the adapter before installing anything
 
