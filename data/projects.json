@@ -1,8 +1,30 @@
 [
   {
+    "title": "Socstar: Log Collection and Forensic Investigation",
+    "description": "A defensive monitoring prototype that brings Windows and Linux events, application logs, system journals and firewall logs into one place. Network devices can forward syslog to an opt-in UDP receiver. A central collector normalises and stores events so analysts can investigate activity, build case timelines and link conclusions to evidence. The agent-to-collector pipeline and UDP receiver were verified locally; the expanded Windows channels still need testing on a Windows host.",
+    "tags": [
+      "Python",
+      "FastAPI",
+      "PostgreSQL",
+      "Docker",
+      "Syslog",
+      "Digital Forensics"
+    ],
+    "repo_url": "",
+    "live_url": "",
+    "image_path": "assets/images/gallery/socstar.svg",
+    "date": "2026-12-11"
+  },
+  {
     "title": "KUPPET SIAYA Website",
     "description": "A web application for KUPPET Siaya, built with Django, HTML, CSS, and JavaScript, providing information and resources for the community.",
-    "tags": ["Python", "Django", "HTML", "CSS", "JavaScript"],
+    "tags": [
+      "Python",
+      "Django",
+      "HTML",
+      "CSS",
+      "JavaScript"
+    ],
     "repo_url": "https://github.com/Mathewrean/kuppet_siaya",
     "live_url": "",
     "image_path": "assets/images/gallery/kuppet.png",
@@ -11,7 +33,11 @@
   {
     "title": "Flood-Guard: Flood Detection System",
     "description": "A flood detection system using a Raspberry Pi, ultrasonic sensor, and camera module to monitor water levels and capture images during floods, providing real-time alerts.",
-    "tags": ["Openweather", "Weather API", "Groq AI"],
+    "tags": [
+      "Openweather",
+      "Weather API",
+      "Groq AI"
+    ],
     "repo_url": "https://github.com/Mathewrean/floodguard",
     "live_url": "",
     "image_path": "assets/images/gallery/Flood-Guard.png",
@@ -20,7 +46,11 @@
   {
     "title": "Rechiro: Fisher-to-Buyer Platform",
     "description": "Low-code prototype showcased at the Huawei Siaya Hackathon and Enactus National Expo, enabling fishermen to share fresh catch data and coordinate with verified buyers.",
-    "tags": ["E-Commerce", "Django", "Mpesa API"],
+    "tags": [
+      "E-Commerce",
+      "Django",
+      "Mpesa API"
+    ],
     "repo_url": "https://github.com/Mathewrean/Rechiro",
     "live_url": "",
     "image_path": "assets/images/gallery/rechiro_logo.png",

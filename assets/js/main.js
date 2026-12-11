@@ -408,6 +408,7 @@ function hydrateFromUrl() {
   const view = params.get('view');
   const tab = params.get('tab');
   if (view === 'resume') setActiveView('resume');
+  if (view === 'projects') setActiveView('projects');
   if (view === 'challenges') {
     setActiveView('challenges');
     if (tab) setPlatformFilter(tab, { resetCategory: true });
