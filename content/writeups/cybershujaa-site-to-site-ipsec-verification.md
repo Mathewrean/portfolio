@@ -1,5 +1,7 @@
 # Configure and Verify a Site-to-Site IPsec VPN
 
+*Lab platform: Cisco Packet Tracer · Completed as part of the CyberShujaa training programme*
+
 Original CyberShujaa Packet Tracer lab report adapted for the web. The shared key has been replaced with a placeholder. IKEv1, SHA-1 and DH group 5 describe the simulator exercise, not a production VPN recommendation.
 
 ## Introduction

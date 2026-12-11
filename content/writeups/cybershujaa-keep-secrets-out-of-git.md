@@ -1,5 +1,7 @@
 # Keep Secrets Out of Git
 
+*Lab platform: LabEx · Completed as part of the CyberShujaa training programme*
+
 Original CyberShujaa lab report adapted for the web. The practice secret is not reproduced.
 
 ## 1. Introduction

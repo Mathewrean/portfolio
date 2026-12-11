@@ -1,5 +1,7 @@
 # Reveal Hidden Risks with AWS Security Hub CSPM
 
+*Lab platform: Pwned Labs · Completed as part of the CyberShujaa training programme*
+
 *CyberShujaa · Cloud Monitoring and Incident Response · Week 11, Assignment 1*
 
 This is my original lab walkthrough, adapted for the web. The screenshots are cropped to remove account and resource identifiers. Lab credentials, object retrieval steps and the challenge answer are not reproduced.

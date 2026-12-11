@@ -1,5 +1,7 @@
 # Audit the Blast Radius of KMS Keys with Finders Keypers
 
+*Lab platform: Cybr Hands-On Labs · Completed as part of the CyberShujaa training programme*
+
 *CyberShujaa · AWS key dependency inventory*
 
 This walkthrough follows my original lab report. The lab access panel, key and account identifiers, and challenge submission are not shown.

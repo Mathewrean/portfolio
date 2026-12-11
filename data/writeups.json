@@ -7,7 +7,10 @@
     "Research",
     "Stories",
     "Blue Team",
-    "CyberShujaa"
+    "Pwned Labs",
+    "LabEx",
+    "Cybr Hands-On Labs",
+    "Cisco Packet Tracer"
   ],
   "items": [
     {
@@ -21,7 +24,7 @@
       ],
       "excerpt": "How I separated a noisy wave of console sign-in attempts from the one successful event that mattered.",
       "reading_minutes": 4,
-      "category": "CyberShujaa",
+      "category": "Pwned Labs",
       "difficulty": "Lab notes",
       "date": "2026-12-10",
       "md_path": "content/writeups/cybershujaa-aws-console-signin-investigation.md"
@@ -36,7 +39,7 @@
       ],
       "excerpt": "A staged private file is not yet in history. I used that distinction to keep a lab credential out of the delivery.",
       "reading_minutes": 3,
-      "category": "CyberShujaa",
+      "category": "LabEx",
       "difficulty": "Lab notes",
       "date": "2026-12-10",
       "md_path": "content/writeups/cybershujaa-keep-secrets-out-of-git.md"
@@ -52,7 +55,7 @@
       ],
       "excerpt": "Reading a cloud posture alert, checking the evidence behind it, and documenting what least-privilege access couldn’t prove.",
       "reading_minutes": 3,
-      "category": "CyberShujaa",
+      "category": "Pwned Labs",
       "difficulty": "Lab notes",
       "date": "2026-12-10",
       "md_path": "content/writeups/cybershujaa-security-hub-s3-posture.md"
@@ -68,7 +71,7 @@
       ],
       "excerpt": "I mapped one key to three AWS services and used the inventory to reason about the impact of key changes.",
       "reading_minutes": 3,
-      "category": "CyberShujaa",
+      "category": "Cybr Hands-On Labs",
       "difficulty": "Lab notes",
       "date": "2026-12-10",
       "md_path": "content/writeups/cybershujaa-kms-key-dependency-mapping.md"
@@ -83,7 +86,7 @@
       ],
       "excerpt": "A successful ping proves reachability. The IPsec counters showed whether the selected traffic was encrypted.",
       "reading_minutes": 3,
-      "category": "CyberShujaa",
+      "category": "Cisco Packet Tracer",
       "difficulty": "Lab notes",
       "date": "2026-12-10",
       "md_path": "content/writeups/cybershujaa-site-to-site-ipsec-verification.md"

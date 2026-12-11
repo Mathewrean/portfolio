@@ -382,3 +382,8 @@ input, select, textarea {
   pre, .term pre, .article-body pre { max-width: 100%; }
 }
 
+
+.resume-actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+.resume-document { margin: 1.3rem 0; }
+.resume-document figcaption { font-weight: 650; margin-bottom: .65rem; }
+.resume-pdf { display: block; width: 100%; height: clamp(25rem, 78vh, 52rem); border: 1px solid currentColor; border-radius: .5rem; }

@@ -1,5 +1,7 @@
 # Identify IAM Breaches with CloudTrail and Athena
 
+*Lab platform: Pwned Labs · Completed as part of the CyberShujaa training programme*
+
 > Portfolio edition of my CyberShujaa report. The explanation, query order, and figure numbering are from my submission. Screenshots are cropped and identifying values and challenge answers are removed.
 
 ## Introduction
