@@ -255,11 +255,15 @@ function renderCertificates(list) {
       <img src="${cert.image_path}" alt="${cert.title}" loading="lazy" />
       <h3>${cert.title}</h3>
       <p class="meta">${cert.issuer} • ${cert.date}</p>
+      ${cert.description ? '<p class="certificate-description"></p>' : ''}
       <p><a class="btn" href="${cert.credential_url || '#'}" target="_blank" rel="noopener">View credential</a></p>
     </article>
   `).join('');
-    selectors.certificatesGrid.querySelectorAll('article').forEach((card) => {
+    selectors.certificatesGrid.querySelectorAll('article').forEach((card, index) => {
+      const description = card.querySelector('.certificate-description');
+      if (description) description.textContent = list[index].description;
       card.addEventListener('click', (event) => {
+        if (event.target.closest('a')) return;
         event.stopPropagation();
         selectors.dialogImage?.setAttribute('src', card.querySelector('img')?.src || '');
         selectors.dialogMeta.textContent = card.querySelector('p.meta')?.textContent || '';
@@ -316,8 +320,10 @@ function createContactLinks(list) {
 function renderGallery(items) {
   try {
     selectors.galleryGrid.innerHTML = items.map((item) => `
-    <article class="card">
-      <img src="${item.image_path}" alt="${item.title}" loading="lazy" />
+    <article class="card${item.full_frame ? ' gallery-full-frame' : ''}">
+      <a class="gallery-media" href="${item.image_path}" target="_blank" rel="noopener">
+        <img src="${item.image_path}" alt="${item.title}" loading="lazy" />
+      </a>
       <h3>${item.title}</h3>
       <p>${item.caption}</p>
       <p class="meta">${item.date}</p>

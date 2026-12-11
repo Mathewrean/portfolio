@@ -455,3 +455,8 @@ body.portfolio-app[data-theme="dark"] {
   .portfolio-app .home-portrait .profile-photo { width:3.5rem; }
   .portfolio-app .home-intro h1 { font-size:clamp(2.15rem,10vw,3rem); }
 }
+
+/* Keep portrait leaderboard screenshots readable without cropping. */
+.portfolio-app .gallery-media { display: block; }
+.portfolio-app .gallery-media img { display: block; }
+.portfolio-app .gallery-full-frame img { object-fit: contain; background: var(--surface); }

@@ -1,5 +1,21 @@
 [
   {
+    "title": "Socstar · Innovation Awards Winner",
+    "issuer": "Nyanza Digital Summit · ICT Authority and Siaya Community Digital Hub",
+    "date": "December 2026",
+    "image_path": "assets/images/certificates/socstar-nyanza-digital-summit-2026.jpg",
+    "credential_url": "assets/images/certificates/socstar-nyanza-digital-summit-2026.jpg",
+    "description": "Certificate of Recognition for winning the Cybersecurity & Data Protection category."
+  },
+  {
+    "title": "JOOUST Cybersecurity Awareness Week · Certificate of Participation",
+    "issuer": "JOOUST and the JOOUST ISACA Student Group",
+    "date": "2026-10-31",
+    "image_path": "assets/images/certificates/jooust-cybersecurity-awareness-week-2026.png",
+    "credential_url": "assets/images/certificates/jooust-cybersecurity-awareness-week-2026.png",
+    "description": "I served as the lead organizer for Cybersecurity Awareness Week as president of the JOOUST ISACA Student Group."
+  },
+  {
     "title": "Cisco Ethical Hacker",
     "issuer": "Cyber Shujaa Program & Cisco Networking Academy",
     "date": "2025-08-27",

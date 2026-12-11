@@ -1,7 +1,7 @@
 [
   {
     "title": "Socstar: Log Collection and Forensic Investigation",
-    "description": "A defensive monitoring prototype that brings Windows and Linux events, application logs, system journals and firewall logs into one place. Network devices can forward syslog to an opt-in UDP receiver. A central collector normalises and stores events so analysts can investigate activity, build case timelines and link conclusions to evidence. The agent-to-collector pipeline and UDP receiver were verified locally; the expanded Windows channels still need testing on a Windows host.",
+    "description": "A defensive monitoring prototype that brings Windows and Linux events, application logs, system journals and firewall logs into one place. Network devices can forward syslog to an opt-in UDP receiver. A central collector normalises and stores events so analysts can investigate activity, build case timelines and link conclusions to evidence. The agent-to-collector pipeline and UDP receiver were verified locally; the expanded Windows channels still need testing on a Windows host. Socstar won the Cybersecurity & Data Protection category at the 2026 Nyanza Digital Summit.",
     "tags": [
       "Python",
       "FastAPI",
