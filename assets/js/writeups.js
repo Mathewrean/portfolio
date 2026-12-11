@@ -174,15 +174,11 @@
     document.getElementById('writeupSearch').addEventListener('input', applyFilters);
     cat.addEventListener('change', applyFilters);
     document.getElementById('writeupSort').addEventListener('change', applyFilters);
-    document.getElementById('mailForm')?.addEventListener('submit', onMail);
     applyFilters();
     refreshStats().then(applyFilters).catch((error) => {
       console.error('[Writeups] Could not refresh counters:', error);
     });
-    const params = new URLSearchParams(location.search);
-    if (params.get('view') === 'writeups' || location.hash === '#writeups') {
-      document.querySelector('.nav-link[data-view="writeups"]')?.click();
-    }
+
   }
 
   async function refreshStats() {
@@ -381,11 +377,6 @@
 
   document.addEventListener('DOMContentLoaded', () => {
     if (document.body.dataset.page === 'writeup') mountArticle();
-    else {
-      document.getElementById('mailForm')?.addEventListener('submit', onMail);
-      if (new URLSearchParams(location.search).get('view') === 'writeups') {
-        setTimeout(() => document.querySelector('[data-view="writeups"]')?.click(), 50);
-      }
-    }
+    else document.getElementById('mailForm')?.addEventListener('submit', onMail);
   });
 })();

@@ -146,7 +146,7 @@ function initThemeToggle() {
   const saved = localStorage.getItem(themeKey);
   const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
   applyTheme(saved || 'light');
-  document.getElementById('themeToggle').addEventListener('click', () => {
+  document.getElementById('themeToggle')?.addEventListener('click', () => {
     const current = document.body.getAttribute('data-theme');
     applyTheme(current === 'dark' ? 'light' : 'dark');
   });
@@ -159,7 +159,10 @@ function setActiveView(view) {
     section.classList.toggle('active', section.dataset.view === target);
   });
   document.querySelectorAll('.nav-link[data-view]').forEach((button) => {
-    button.classList.toggle('active', button.dataset.view === target);
+    const active = button.dataset.view === target;
+    button.classList.toggle('active', active);
+    if (active) button.setAttribute('aria-current', 'page');
+    else button.removeAttribute('aria-current');
   });
   if (target === 'challenges') {
     highlightPlatformTabs(state.activePlatformTab);
@@ -171,7 +174,7 @@ function setActiveView(view) {
 
 function setupNavigation() {
   document.querySelectorAll('.nav-link[data-view]').forEach((button) => {
-    button.addEventListener('click', () => setActiveView(button.dataset.view));
+    if (button.tagName === 'BUTTON') button.addEventListener('click', () => setActiveView(button.dataset.view));
   });
   document.querySelectorAll('.nav-sublink[data-challenge-tab]').forEach((button) => {
     button.addEventListener('click', () => {
@@ -181,17 +184,28 @@ function setupNavigation() {
   });
   const mobileToggle = document.getElementById('mobileNavToggle');
   const sidebar = document.getElementById('sidebarNav');
-  mobileToggle?.addEventListener('click', () => sidebar?.classList.toggle('open'));
+  function setMenu(open) {
+    sidebar?.classList.toggle('open', open);
+    mobileToggle?.setAttribute('aria-expanded', String(open));
+  }
+  mobileToggle?.addEventListener('click', () => setMenu(!sidebar?.classList.contains('open')));
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && sidebar?.classList.contains('open')) {
+      setMenu(false);
+      mobileToggle?.focus();
+    }
+  });
   document.querySelectorAll('#sidebarNav button').forEach((button) => {
     button.addEventListener('click', () => {
       if (button.id === 'challengeGroupToggle') return;
-      if (window.matchMedia('(max-width: 920px)').matches) sidebar?.classList.remove('open');
+      if (window.matchMedia('(max-width: 920px)').matches) setMenu(false);
     });
   });
 }
 
 function renderHero(profile) {
   try {
+    if (document.body.classList.contains('portfolio-app')) return;
     selectors.heroTitle.textContent = profile.name || 'Mathewrean';
     selectors.heroSummary.textContent = profile.tagline || 'Cybersecurity Portfolio';
     document.querySelector('.eyebrow').textContent = profile.eyebrow || 'Cybersecurity • Digital Forensics • Research';
@@ -405,14 +419,10 @@ function setCategoryFilter(category, options = {}) {
 
 function hydrateFromUrl() {
   const params = new URLSearchParams(window.location.search);
-  const view = params.get('view');
+  const view = params.get('view') || (window.location.hash === '#writeups' ? 'writeups' : null);
   const tab = params.get('tab');
-  if (view === 'resume') setActiveView('resume');
-  if (view === 'projects') setActiveView('projects');
-  if (view === 'challenges') {
-    setActiveView('challenges');
-    if (tab) setPlatformFilter(tab, { resetCategory: true });
-  }
+  setActiveView(view || 'home');
+  if (view === 'challenges' && tab) setPlatformFilter(tab, { resetCategory: true });
 }
 
 function renderChallengeFilters() {

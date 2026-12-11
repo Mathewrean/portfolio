@@ -56,7 +56,7 @@
     }
   </script>
   <meta http-equiv="Content-Security-Policy"
-    content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https: data:; connect-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com https://abacus.jasoncameron.dev https://formsubmit.co; frame-src https://tryhackme.com; object-src 'none'; base-uri 'self'; form-action 'self' https://formsubmit.co" />
+    content="default-src 'self'; script-src 'self' https://cdnjs.cloudflare.com; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https: data:; connect-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com https://abacus.jasoncameron.dev https://formsubmit.co; frame-src 'self' https://tryhackme.com; object-src 'none'; base-uri 'self'; form-action 'self' https://formsubmit.co" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -69,47 +69,76 @@
   <script defer src="assets/js/writeups.js"></script>
 </head>
 
-<body data-theme="light">
-  <button id="themeToggle" class="floating-theme-toggle" aria-label="Toggle dark and light mode"
-    title="Toggle theme">◐</button>
-  <aside class="sidebar" id="sidebar">
-    <div class="sidebar-brand">
-      <h1>Mathewrean</h1>
-      <p>Cybersecurity</p>
+<body data-theme="light" class="portfolio-app">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="site-brand" href="./" aria-label="Mathew Otieno Magundho, home">Mathew Otieno<span>.</span></a>
+      <button id="mobileNavToggle" class="mobile-nav-toggle" aria-controls="sidebarNav" aria-expanded="false" type="button">Menu</button>
+      <nav id="sidebarNav" class="site-nav" aria-label="Main navigation">
+        <a class="nav-link active" data-view="home" href="./">Home</a>
+        <a class="nav-link" data-view="projects" href="?view=projects">Projects</a>
+        <a class="nav-link" data-view="writeups" href="?view=writeups">Writeups</a>
+        <a class="nav-link" data-view="research" href="?view=research">Research</a>
+        <a class="nav-link" data-view="resume" href="?view=resume">CV</a>
+        <a class="nav-link" data-view="contact" href="?view=contact">Contact</a>
+      </nav>
+      <button id="themeToggle" class="theme-control" type="button" aria-label="Toggle light or dark theme" title="Toggle theme">◐</button>
     </div>
-    <button id="mobileNavToggle" class="mobile-nav-toggle" aria-label="Toggle menu">Menu</button>
-    <nav id="sidebarNav" class="sidebar-nav" aria-label="Portfolio sections">
-      <button class="nav-link active" data-view="home">Home</button>
-      <button class="nav-link" data-view="about">About</button>
-      <button class="nav-link" data-view="resume">Resume</button>
-      <button class="nav-link" data-view="certificates">Certificates</button>
-      <button class="nav-link" data-view="projects">Projects</button>
+  </header>
 
-      <div class="nav-group">
-        <button class="nav-link nav-group-toggle" id="challengeGroupToggle" data-view="challenges">Challenges</button>
-        <div class="nav-submenu" id="challengeSubmenu">
-          <button class="nav-sublink" data-challenge-tab="tryhackme">TryHackMe</button>
-          <button class="nav-sublink" data-challenge-tab="hackthebox">HackTheBox</button>
-          <button class="nav-sublink" data-challenge-tab="picoctf">PicoCTF</button>
-          <button class="nav-sublink" data-challenge-tab="ctfroom">CTFROOM</button>
-          <button class="nav-sublink" data-challenge-tab="ctfzone">CTFZone</button>
-          <button class="nav-sublink" data-challenge-tab="others">Others</button>
+  <main class="content shell" id="main-content" tabindex="-1">
+    <section class="view-section active" data-view="home" aria-labelledby="heroTitle">
+      <div class="home-intro">
+        <div>
+          <p class="eyebrow" id="heroEyebrow">Security analysis / Backend development</p>
+          <h1 id="heroTitle">Mathew Otieno Magundho</h1>
+          <p id="heroSummary" class="home-summary">I investigate what happened in logs and network traffic, and build tools that make the evidence easier to work with.</p>
+          <div class="home-actions">
+            <a class="btn btn-primary" href="#selected-work">Explore selected work <span aria-hidden="true">↓</span></a>
+            <a class="btn" href="?view=resume">View CV</a>
+          </div>
+        </div>
+        <div class="home-portrait">
+          <img src="assets/images/profile.jpeg" alt="Mathew Otieno Magundho" class="profile-photo" width="220" height="220" />
+          <span>Based in Kenya</span>
         </div>
       </div>
 
-      <button class="nav-link" data-view="writeups">Writeups</button>
-      <button class="nav-link" data-view="contact">Contact</button>
-      <button class="nav-link" data-view="gallery">Gallery</button>
-      <button class="nav-link" data-view="research">Research</button>
-    </nav>
-  </aside>
+      <section class="selected-work" id="selected-work" aria-labelledby="selected-heading" tabindex="-1">
+        <p class="eyebrow">01 / Selected work</p>
+        <h2 id="selected-heading">Projects and investigations</h2>
+        <div class="featured-grid">
+          <article class="featured-card">
+            <p class="work-label">01 / Security engineering prototype</p>
+            <h3>Socstar</h3>
+            <p>Built a prototype that brings security logs and case evidence together. Verified UDP syslog ingestion locally; expanded Windows event collection still needs testing.</p>
+            <a href="?view=projects">Explore the project <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="featured-card">
+            <p class="work-label">02 / Cloud investigation lab</p>
+            <h3>AWS Console sign-in investigation</h3>
+            <p>Used CloudTrail and Athena to separate a successful sign-in from a series of failed attempts and document what the logs could actually establish.</p>
+            <a href="writeup.html?slug=cybershujaa-aws-console-signin-investigation">Read the investigation <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="featured-card">
+            <p class="work-label">03 / Linux systems research</p>
+            <h3>One Wi-Fi Radio, Two Jobs</h3>
+            <p>Ran a Wi-Fi uplink and hotspot on one radio, traced a DNS service conflict, and documented startup and recovery checks.</p>
+            <a href="writeup.html?slug=linux-concurrent-wifi-hotspot">Read the research <span aria-hidden="true">↗</span></a>
+          </article>
+        </div>
+      </section>
 
-  <main class="content">
-    <section class="view-section active" data-view="home">
-      <p class="eyebrow">Cybersecurity • Digital Forensics • Research</p>
-      <h2 id="heroTitle">Loading...</h2>
-      <p id="heroSummary" class="muted"></p>
-      <img src="assets/images/profile.jpeg" alt="Profile" class="profile-photo" id="profilePhoto" />
+      <section class="home-method" aria-labelledby="method-heading">
+        <p class="eyebrow">02 / Technical focus</p>
+        <h2 id="method-heading">How I work</h2>
+        <dl class="method-list">
+          <div><dt>Investigate</dt><dd>Query cloud and system logs, correlate events, and distinguish a finding from an assumption.</dd></div>
+          <div><dt>Build</dt><dd>Develop backend services and automation with Python, PHP, Bash, and SQL.</dd></div>
+          <div><dt>Verify</dt><dd>Test the data path and document what worked, what failed, and what still needs checking.</dd></div>
+        </dl>
+      </section>
     </section>
 
     <section class="view-section" data-view="about">
@@ -126,9 +155,7 @@
       </div>
       <figure class="resume-document" aria-labelledby="cv-title">
         <figcaption id="cv-title">Original CV · Mathew Otieno Magundho</figcaption>
-        <object data="Mathew_Magundho_CV.pdf" type="application/pdf" class="resume-pdf" aria-label="Mathew Otieno Magundho’s original two-page CV">
-          <p>This browser does not preview PDFs inline. <a href="Mathew_Magundho_CV.pdf" target="_blank" rel="noopener">Open the original CV</a>.</p>
-        </object>
+        <iframe src="Mathew_Magundho_CV.pdf" class="resume-pdf" title="Original two-page CV for Mathew Otieno Magundho" loading="lazy"></iframe>
         <p class="muted">If the preview is blank, <a href="Mathew_Magundho_CV.pdf" target="_blank" rel="noopener">open the original PDF in a new tab</a>.</p>
       </figure>
       <div id="resumeContent" class="stack resume-content"></div>
@@ -165,7 +192,7 @@
         <div>
           <p class="eyebrow">Lab notes · Research · Stories</p>
           <h2>Writeups</h2>
-          <p class="muted">On-site notes with clean terminals, categories, and a share link that opens here — not Medium.</p>
+          <p class="muted">Browse technical investigations and lab notes by topic, tool, or title.</p>
         </div>
       </div>
       <div id="mostRead" class="most-read"></div>
@@ -212,6 +239,13 @@
       <div id="researchList" class="stack"></div>
     </section>
   </main>
+  <footer class="site-footer shell">
+    <p>Mathew Otieno Magundho</p>
+    <nav aria-label="More portfolio pages">
+      <a href="?view=about">About</a><a href="?view=certificates">Certificates</a><a href="?view=challenges">CTFs</a><a href="?view=gallery">Gallery</a>
+      <a href="https://github.com/Mathewrean">GitHub</a><a href="https://www.linkedin.com/in/mathewrean">LinkedIn</a>
+    </nav>
+  </footer>
 
   <dialog id="certificateDialog">
     <button id="closeDialog" class="close-dialog" aria-label="Close">Close</button>
