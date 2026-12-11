@@ -14,13 +14,17 @@ A single shared encryption key can sit underneath unrelated services. Looking at
 
 I checked the Python and pip versions. The first command showed extra characters from pasting into the terminal; after retyping it both commands responded correctly. It was a terminal input glitch, not a missing dependency.
 
-![Figure 1: Python environment checks](assets/images/cybershujaa/kms/figure-01.png)
+![Figure 1: Python environment checks](assets/images/cybershujaa/kms/figure-01.webp)
+
+[Open full-size screenshot](assets/images/cybershujaa/kms/figure-01.webp)
 
 ## Step 2: Download the tool and install dependencies
 
 I cloned Finders Keypers from Fog Security’s repository and installed its Python dependencies from the requirements file.
 
-![Figure 2: Repository clone and dependency installation](assets/images/cybershujaa/kms/figure-02.png)
+![Figure 2: Repository clone and dependency installation](assets/images/cybershujaa/kms/figure-02.webp)
+
+[Open full-size screenshot](assets/images/cybershujaa/kms/figure-02.webp)
 
 ## Step 3: Resolve the KMS key alias
 

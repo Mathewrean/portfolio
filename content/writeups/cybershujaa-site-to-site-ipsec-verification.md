@@ -14,7 +14,9 @@ This lab configures a site-to-site IPsec VPN between two Cisco routers, R1 and R
 
 Pinged PC-C (192.168.3.3) from PC-A before any VPN configuration was applied.
 
-![Figure 1: PC-A ping to PC-C (192.168.3.3) prior to VPN configuration — 3 of 4 replies received (first request timing out for ARP resolution, as usual), 25% loss overall](assets/images/cybershujaa/vpn/figure-01.png)
+![Figure 1: PC-A ping to PC-C (192.168.3.3) prior to VPN configuration — 3 of 4 replies received (first request timing out for ARP resolution, as usual), 25% loss overall](assets/images/cybershujaa/vpn/figure-01.webp)
+
+[Open full-size screenshot](assets/images/cybershujaa/vpn/figure-01.webp)
 
 *Figure 1: PC-A ping to PC-C (192.168.3.3) prior to VPN configuration — 3 of 4 replies received (first request timing out for ARP resolution, as usual), 25% loss overall*
 
@@ -30,7 +32,9 @@ R1# reload
 
 After reload, verified with show version:
 
-![Figure 2: The securityk9 technology package is active on R1.](assets/images/cybershujaa/vpn/figure-02.png)
+![Figure 2: The securityk9 technology package is active on R1.](assets/images/cybershujaa/vpn/figure-02.webp)
+
+[Open full-size screenshot](assets/images/cybershujaa/vpn/figure-02.webp)
 
 *Figure 2: The securityk9 technology package is active on R1.*
 
@@ -53,7 +57,9 @@ R1(config-isakmp)# exit
 R1(config)# crypto isakmp key <LAB_PRESHARED_KEY> address 10.2.2.2
 ```
 
-![Figure 3: R1 CLI transcript covering Steps 3-4 — ACL 110 and the ISAKMP Phase 1 policy configured](assets/images/cybershujaa/vpn/figure-03.png)
+![Figure 3: R1 CLI transcript covering Steps 3-4 — ACL 110 and the ISAKMP Phase 1 policy configured](assets/images/cybershujaa/vpn/figure-03.webp)
+
+[Open full-size screenshot](assets/images/cybershujaa/vpn/figure-03.webp)
 
 *Figure 3: R1 CLI transcript covering Steps 3-4 — ACL 110 and the ISAKMP Phase 1 policy configured*
 
@@ -105,7 +111,9 @@ R3(config-if)# crypto map VPN-MAP
 
 Checked show version on R3 first to confirm whether the Security Technology package was already enabled:
 
-![Figure 4: R3 show version output — security package Current = securityk9 (Evaluation), confirming it was already active, so no separate license/reload step was needed on R3](assets/images/cybershujaa/vpn/figure-04.png)
+![Figure 4: R3 show version output — security package Current = securityk9 (Evaluation), confirming it was already active, so no separate license/reload step was needed on R3](assets/images/cybershujaa/vpn/figure-04.webp)
+
+[Open full-size screenshot](assets/images/cybershujaa/vpn/figure-04.webp)
 
 *Figure 4: R3 show version output — security package Current = securityk9 (Evaluation), confirming it was already active, so no separate license/reload step was needed on R3*
 
@@ -117,7 +125,9 @@ Checked show version on R3 first to confirm whether the Security Technology pack
 R1# show crypto ipsec sa
 ```
 
-![Figure 5: show crypto ipsec sa on R1 before sending interesting traffic — all packet counters (#pkts encaps, #pkts encrypt, #pkts decaps, #pkts decrypt) read 0](assets/images/cybershujaa/vpn/figure-05.png)
+![Figure 5: show crypto ipsec sa on R1 before sending interesting traffic — all packet counters (#pkts encaps, #pkts encrypt, #pkts decaps, #pkts decrypt) read 0](assets/images/cybershujaa/vpn/figure-05.webp)
+
+[Open full-size screenshot](assets/images/cybershujaa/vpn/figure-05.webp)
 
 *Figure 5: show crypto ipsec sa on R1 before sending interesting traffic — all packet counters (#pkts encaps, #pkts encrypt, #pkts decaps, #pkts decrypt) read 0*
 
@@ -125,7 +135,9 @@ R1# show crypto ipsec sa
 
 Pinged PC-C from PC-A again — this traffic matches ACL 110 (192.168.1.0/24 → 192.168.3.0/24) and should now be encrypted by the tunnel.
 
-![Figure 6: The highlighted PC-A ping to PC-C receives two of four replies. The security association counters in Figure 7 are the evidence that matched traffic used IPsec](assets/images/cybershujaa/vpn/figure-06.png)
+![Figure 6: The highlighted PC-A ping to PC-C receives two of four replies. The security association counters in Figure 7 are the evidence that matched traffic used IPsec](assets/images/cybershujaa/vpn/figure-06.webp)
+
+[Open full-size screenshot](assets/images/cybershujaa/vpn/figure-06.webp)
 
 *Figure 6: The highlighted PC-A ping to PC-C receives two of four replies. The security association counters in Figure 7 are the evidence that matched traffic used IPsec*
 
@@ -135,7 +147,9 @@ Pinged PC-C from PC-A again — this traffic matches ACL 110 (192.168.1.0/24 →
 R1# show crypto ipsec sa
 ```
 
-![Figure 7: show crypto ipsec sa on R1 after the interesting-traffic ping — #pkts encaps: 3, #pkts encrypt: 3, #pkts decaps: 3, #pkts decrypt: 3, confirming the IPsec tunnel actively encrypted and decrypted the traffic](assets/images/cybershujaa/vpn/figure-07.png)
+![Figure 7: show crypto ipsec sa on R1 after the interesting-traffic ping — #pkts encaps: 3, #pkts encrypt: 3, #pkts decaps: 3, #pkts decrypt: 3, confirming the IPsec tunnel actively encrypted and decrypted the traffic](assets/images/cybershujaa/vpn/figure-07.webp)
+
+[Open full-size screenshot](assets/images/cybershujaa/vpn/figure-07.webp)
 
 *Figure 7: show crypto ipsec sa on R1 after the interesting-traffic ping — #pkts encaps: 3, #pkts encrypt: 3, #pkts decaps: 3, #pkts decrypt: 3, confirming the IPsec tunnel actively encrypted and decrypted the traffic*
 
@@ -143,7 +157,9 @@ R1# show crypto ipsec sa
 
 Pinged PC-B (192.168.2.3) from PC-A — this traffic is destined for R2’s LAN, which is not covered by ACL 110, so it should reach its destination over plain OSPF routing without being encrypted.
 
-![Figure 8: PC-A ping to PC-B (192.168.2.3) succeeds (3 of 4 replies, one initial timeout), confirming normal, unencrypted reachability to the uninteresting-traffic destination](assets/images/cybershujaa/vpn/figure-08.png)
+![Figure 8: PC-A ping to PC-B (192.168.2.3) succeeds (3 of 4 replies, one initial timeout), confirming normal, unencrypted reachability to the uninteresting-traffic destination](assets/images/cybershujaa/vpn/figure-08.webp)
+
+[Open full-size screenshot](assets/images/cybershujaa/vpn/figure-08.webp)
 
 *Figure 8: PC-A ping to PC-B (192.168.2.3) succeeds (3 of 4 replies, one initial timeout), confirming normal, unencrypted reachability to the uninteresting-traffic destination*
 
@@ -153,7 +169,9 @@ Pinged PC-B (192.168.2.3) from PC-A — this traffic is destined for R2’s LAN,
 R1# show crypto ipsec sa
 ```
 
-![Figure 9: show crypto ipsec sa on R1 captured after the uninteresting-traffic ping — the packet counters read zero after a gap between captures. This is not a controlled before-and-after comparison.](assets/images/cybershujaa/vpn/figure-09.png)
+![Figure 9: show crypto ipsec sa on R1 captured after the uninteresting-traffic ping — the packet counters read zero after a gap between captures. This is not a controlled before-and-after comparison.](assets/images/cybershujaa/vpn/figure-09.webp)
+
+[Open full-size screenshot](assets/images/cybershujaa/vpn/figure-09.webp)
 
 *Figure 9: show crypto ipsec sa on R1 captured after the uninteresting-traffic ping — the packet counters read zero after a gap between captures. This is not a controlled before-and-after comparison.*
 

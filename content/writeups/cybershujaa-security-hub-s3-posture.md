@@ -4,7 +4,7 @@
 
 *CyberShujaa · Cloud Monitoring and Incident Response · Week 11, Assignment 1*
 
-This is my original lab walkthrough, adapted for the web. The screenshots are cropped to remove account and resource identifiers. Lab credentials, object retrieval steps and the challenge answer are not reproduced.
+This is my original lab walkthrough, adapted for the web. The published screenshots retain their full frame; account and resource identifiers are masked. Lab credentials, object retrieval steps and the challenge answer are not reproduced.
 
 ## Introduction
 
@@ -14,35 +14,49 @@ In this assignment I took on the role of a security analyst on my first day in t
 
 I signed in with the assigned lab identity and confirmed the Console region was US East (N. Virginia), `us-east-1`. Security Hub findings and commands in this session were scoped to that region.
 
-![Figure 1: Security Hub Summary page](assets/images/cybershujaa/security-hub/figure-01.png)
+![Figure 1: Security Hub Summary page](assets/images/cybershujaa/security-hub/figure-01.webp)
+
+[Open full-size screenshot](assets/images/cybershujaa/security-hub/figure-01.webp)
 
 ## Step 2: Review the dashboard
 
 On the Summary page I reviewed the overall compliance posture: an overall AWS security score of 75%, with the AWS Foundational Security Best Practices standard scoring separately at 79%. The dashboard surfaces which resources carry the most findings and tracks findings by severity over time.
 
-![Figure 2: Findings over time and resource categories](assets/images/cybershujaa/security-hub/figure-02.png)
+![Figure 2: Findings over time and resource categories](assets/images/cybershujaa/security-hub/figure-02.webp)
+
+[Open full-size screenshot](assets/images/cybershujaa/security-hub/figure-02.webp)
 
 ### Controls and security standards
 
 The Controls page showed 269 failed checks out of 795 in the view I captured. The breakdown was 15 critical, 27 high, 124 medium and 103 low. My lab run showed different numbers from the exercise’s reference screenshots. The security score and the count of individual failed checks are different metrics.
 
-![Figure 3: Control totals and severity breakdown](assets/images/cybershujaa/security-hub/figure-03.png)
+![Figure 3: Control totals and severity breakdown](assets/images/cybershujaa/security-hub/figure-03.webp)
+
+[Open full-size screenshot](assets/images/cybershujaa/security-hub/figure-03.webp)
 
 The Security standards page showed AWS Foundational Security Best Practices v1.0.0 enabled at 79%, while AI Security Best Practices v1.0.0 was available but not yet enabled.
 
-![Figure 4: Enabled and available standards](assets/images/cybershujaa/security-hub/figure-04.png)
+![Figure 4: Enabled and available standards](assets/images/cybershujaa/security-hub/figure-04.webp)
+
+[Open full-size screenshot](assets/images/cybershujaa/security-hub/figure-04.webp)
 
 ### Insights and findings
 
 Insights are saved, pre-built searches across the findings data. The “Resources with the most findings” insight grouped by Resource ID; in my run, two IAM access keys and an S3 bucket carried a disproportionate share of findings.
 
-![Figure 5: Severity breakdown from the resources insight](assets/images/cybershujaa/security-hub/figure-05.png)
+![Figure 5: Severity breakdown from the resources insight](assets/images/cybershujaa/security-hub/figure-05.webp)
+
+[Open full-size screenshot](assets/images/cybershujaa/security-hub/figure-05.webp)
 
 Sorting by critical severity surfaced EC2 security groups allowing unrestricted access to high-risk ports and account-level findings such as an active root-user access key. Opening EC2.19 showed the rule logic, its classification and its workflow status.
 
-![Figure 6: Findings sorted by severity](assets/images/cybershujaa/security-hub/figure-06.png)
+![Figure 6: Findings sorted by severity](assets/images/cybershujaa/security-hub/figure-06.webp)
 
-![Figure 7: EC2.19 control details](assets/images/cybershujaa/security-hub/figure-07.png)
+[Open full-size screenshot](assets/images/cybershujaa/security-hub/figure-06.webp)
+
+![Figure 7: EC2.19 control details](assets/images/cybershujaa/security-hub/figure-07.webp)
+
+[Open full-size screenshot](assets/images/cybershujaa/security-hub/figure-07.webp)
 
 ## Steps 3 and 4: Confirm the CLI identity and query findings
 

@@ -2,7 +2,7 @@
 
 *Lab platform: Pwned Labs · Completed as part of the CyberShujaa training programme*
 
-> Portfolio edition of my CyberShujaa report. The explanation, query order, and figure numbering are from my submission. Screenshots are cropped and identifying values and challenge answers are removed.
+> Portfolio edition of my CyberShujaa report. The explanation, query order, and figure numbering are from my submission. The published screenshots retain their full frame; identifying values and challenge answers are masked.
 
 ## Introduction
 
@@ -14,7 +14,9 @@ In this lab I played the role of a defender investigating a possible account com
 
 Before touching any tooling, I grounded myself in the brief. Huge Logistics’ tracking-app login credentials had leaked on Pastebin as plaintext username/password pairs. Because people frequently reuse passwords across systems, the client was worried an attacker could use those same leaked credentials to sign in to their AWS Console directly, which would give far more damaging access than the tracking app alone. My task for this investigation was to use CloudTrail as the evidence source and Athena as the query engine to prove, with log data, whether any IAM account had actually been compromised.
 
-![Figure 1 from the CloudTrail and Athena lab](assets/images/cybershujaa/cloudtrail/figure-01.png)
+![Figure 1 from the CloudTrail and Athena lab](assets/images/cybershujaa/cloudtrail/figure-01.webp)
+
+[Open full-size screenshot](assets/images/cybershujaa/cloudtrail/figure-01.webp)
 
 *Figure 1: Pwned Labs scenario brief describing the Pastebin credential leak and the investigation objective*
 
@@ -22,7 +24,9 @@ Before touching any tooling, I grounded myself in the brief. Huge Logistics’ t
 
 I signed in to the lab’s pre-provisioned AWS account as the analyst user [lab-user], then set the Console region selector to US East (N. Virginia) — us-east-1 — before doing anything else, since Athena queries are scoped to a region and the CloudTrail table only exists in that region for this lab.
 
-![Figure 2 from the CloudTrail and Athena lab](assets/images/cybershujaa/cloudtrail/figure-02.png)
+![Figure 2 from the CloudTrail and Athena lab](assets/images/cybershujaa/cloudtrail/figure-02.webp)
+
+[Open full-size screenshot](assets/images/cybershujaa/cloudtrail/figure-02.webp)
 
 *Figure 2: Successful console login as [lab-user], with the region confirmed as us-east-1 (N. Virginia)*
 
@@ -35,7 +39,9 @@ SELECT * FROM "default"."cloudtrail_logs"
 limit 10;
 ```
 
-![Figure 3 from the CloudTrail and Athena lab](assets/images/cybershujaa/cloudtrail/figure-03.png)
+![Figure 3 from the CloudTrail and Athena lab](assets/images/cybershujaa/cloudtrail/figure-03.webp)
+
+[Open full-size screenshot](assets/images/cybershujaa/cloudtrail/figure-03.webp)
 
 *Figure 3: Athena query editor confirming the CloudTrail table exists and returning its schema*
 
@@ -50,7 +56,9 @@ SELECT count(*) FROM cloudtrail_logs
 WHERE eventname = 'ConsoleLogin' AND eventTime LIKE '%2023-08-30%'
 ```
 
-![Figure 4 from the CloudTrail and Athena lab](assets/images/cybershujaa/cloudtrail/figure-04.png)
+![Figure 4 from the CloudTrail and Athena lab](assets/images/cybershujaa/cloudtrail/figure-04.webp)
+
+[Open full-size screenshot](assets/images/cybershujaa/cloudtrail/figure-04.webp)
 
 *Figure 4: Query result showing 1,745 ConsoleLogin attempts on 30 August 2023*
 
@@ -66,7 +74,9 @@ eventname = 'ConsoleLogin' AND eventTime LIKE '%2023-08-30%' AND responseelement
 LIKE '%Success%'
 ```
 
-![Figure 5 from the CloudTrail and Athena lab](assets/images/cybershujaa/cloudtrail/figure-05.png)
+![Figure 5 from the CloudTrail and Athena lab](assets/images/cybershujaa/cloudtrail/figure-05.webp)
+
+[Open full-size screenshot](assets/images/cybershujaa/cloudtrail/figure-05.webp)
 
 *Figure 5: Query result isolating the successful login, showing the IAM username [lab-user]*
 
@@ -82,7 +92,9 @@ cloudtrail_logs WHERE eventname =
 'ConsoleLogin' AND eventTime LIKE '%2023-08-30%'
 ```
 
-![Figure 6 from the CloudTrail and Athena lab](assets/images/cybershujaa/cloudtrail/figure-06.png)
+![Figure 6 from the CloudTrail and Athena lab](assets/images/cybershujaa/cloudtrail/figure-06.webp)
+
+[Open full-size screenshot](assets/images/cybershujaa/cloudtrail/figure-06.webp)
 
 *Figure 6: Distinct source IP / user-agent pairs, both from IP [source IP redacted]*
 
@@ -90,7 +102,9 @@ This query fetched only the distinct IP address and user-agent pairs. Both rows 
 
 I then searched to confirm what the Go-http-client/1.1 user agent typically indicates.
 
-![Figure 7 from the CloudTrail and Athena lab](assets/images/cybershujaa/cloudtrail/figure-07.png)
+![Figure 7 from the CloudTrail and Athena lab](assets/images/cybershujaa/cloudtrail/figure-07.webp)
+
+[Open full-size screenshot](assets/images/cybershujaa/cloudtrail/figure-07.webp)
 
 *Figure 7: Search result confirming Go-http-client/1.1 is a default Go-language HTTP client string, associated with*
 
@@ -102,7 +116,9 @@ A human signing in through a browser never produces a bare Go-http-client/1.1 st
 
 To cross-check the Athena finding against IAM’s own records, I navigated to IAM → Users intending to check the last console sign-in timestamp for [lab-user]. This step returned an AccessDenied error instead.
 
-![Figure 8 from the CloudTrail and Athena lab](assets/images/cybershujaa/cloudtrail/figure-08.png)
+![Figure 8 from the CloudTrail and Athena lab](assets/images/cybershujaa/cloudtrail/figure-08.webp)
+
+[Open full-size screenshot](assets/images/cybershujaa/cloudtrail/figure-08.webp)
 
 *Figure 8: AccessDenied error when attempting to list IAM users as [lab-user]*
 
@@ -118,7 +134,9 @@ cloudtrail_logs WHERE eventname =
 'ConsoleLogin' GROUP BY substr(eventTime, 1, 10) ORDER BY login_date
 ```
 
-![Figure 9 from the CloudTrail and Athena lab](assets/images/cybershujaa/cloudtrail/figure-09.png)
+![Figure 9 from the CloudTrail and Athena lab](assets/images/cybershujaa/cloudtrail/figure-09.webp)
+
+[Open full-size screenshot](assets/images/cybershujaa/cloudtrail/figure-09.webp)
 
 *Figure 9: Query result listing every date with ConsoleLogin activity and attempt counts — 30 August 2023 (1,745*
 
@@ -136,7 +154,9 @@ cloudtrail_logs WHERE eventname =
 'ConsoleLogin' ORDER BY eventTime
 ```
 
-![Figure 10 from the CloudTrail and Athena lab](assets/images/cybershujaa/cloudtrail/figure-10.png)
+![Figure 10 from the CloudTrail and Athena lab](assets/images/cybershujaa/cloudtrail/figure-10.webp)
+
+[Open full-size screenshot](assets/images/cybershujaa/cloudtrail/figure-10.webp)
 
 *Figure 10: Full, unfiltered result set (504 distinct rows) across the complete date range of the log*
 
@@ -152,7 +172,9 @@ cloudtrail_logs WHERE eventname =
 'ConsoleLogin' AND regexp_like(useragent, '^[a-f0-9]{32}$')
 ```
 
-![Figure 11 from the CloudTrail and Athena lab](assets/images/cybershujaa/cloudtrail/figure-11.png)
+![Figure 11 from the CloudTrail and Athena lab](assets/images/cybershujaa/cloudtrail/figure-11.webp)
+
+[Open full-size screenshot](assets/images/cybershujaa/cloudtrail/figure-11.webp)
 
 *Figure 11: Row matching the MD5-shaped user-agent value, [challenge value redacted]*
 
@@ -188,7 +210,9 @@ This lab gave me practical, hands-on experience investigating a real-looking clo
 
 The  lab  flag,  an  MD5  hash  recovered  from  the  anomalous  user-agent  field ([challenge value redacted]), was submitted on Pwned Labs and accepted, completing the challenge.
 
-![Figure 12 from the CloudTrail and Athena lab](assets/images/cybershujaa/cloudtrail/figure-12.png)
+![Figure 12 from the CloudTrail and Athena lab](assets/images/cybershujaa/cloudtrail/figure-12.webp)
+
+[Open full-size screenshot](assets/images/cybershujaa/cloudtrail/figure-12.webp)
 
 *Figure 12: Pwned Labs confirmation that the flag was successfully accepted and the challenge completed*
 
