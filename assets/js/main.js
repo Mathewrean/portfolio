@@ -248,11 +248,23 @@ function renderResume(data) {
   }
 }
 
+function openImagePreview(image, details) {
+  const { certificateDialog: dialog, dialogImage, dialogMeta } = selectors;
+  if (!image?.src || typeof dialog?.showModal !== 'function' || !dialogImage || !dialogMeta) return false;
+  dialogImage.src = image.currentSrc || image.src;
+  dialogImage.alt = image.alt;
+  dialogMeta.textContent = details || image.alt;
+  if (!dialog.open) dialog.showModal();
+  return true;
+}
+
 function renderCertificates(list) {
   try {
     selectors.certificatesGrid.innerHTML = list.map((cert) => `
     <article class="card" data-title="${cert.title}">
-      <img src="${cert.image_path}" alt="${cert.title}" loading="lazy" />
+      <button type="button" class="certificate-media" aria-haspopup="dialog">
+        <img src="${cert.image_path}" alt="${cert.title}" loading="lazy" />
+      </button>
       <h3>${cert.title}</h3>
       <p class="meta">${cert.issuer} • ${cert.date}</p>
       ${cert.description ? '<p class="certificate-description"></p>' : ''}
@@ -265,9 +277,7 @@ function renderCertificates(list) {
       card.addEventListener('click', (event) => {
         if (event.target.closest('a')) return;
         event.stopPropagation();
-        selectors.dialogImage?.setAttribute('src', card.querySelector('img')?.src || '');
-        selectors.dialogMeta.textContent = card.querySelector('p.meta')?.textContent || '';
-        selectors.certificateDialog?.showModal();
+        openImagePreview(card.querySelector('img'), card.querySelector('p.meta')?.textContent);
       });
     });
     console.log('[RENDER] Certificates rendered');
@@ -321,7 +331,7 @@ function renderGallery(items) {
   try {
     selectors.galleryGrid.innerHTML = items.map((item) => `
     <article class="card${item.full_frame ? ' gallery-full-frame' : ''}">
-      <a class="gallery-media" href="${item.image_path}" target="_blank" rel="noopener">
+      <a class="gallery-media" href="${item.image_path}" target="_blank" rel="noopener" aria-haspopup="dialog">
         <img src="${item.image_path}" alt="${item.title}" loading="lazy" />
       </a>
       <h3>${item.title}</h3>
@@ -561,6 +571,13 @@ function setupModal() {
   selectors.closeModal?.addEventListener('click', () => selectors.modal?.close());
   selectors.modal?.addEventListener('click', (event) => {
     if (event.target === selectors.modal) selectors.modal.close();
+  });
+  selectors.galleryGrid?.addEventListener('click', (event) => {
+    const link = event.target.closest('.gallery-media');
+    if (!link || event.defaultPrevented || event.button !== 0 ||
+        event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const caption = link.closest('article')?.querySelector('p:not(.meta)')?.textContent;
+    if (openImagePreview(link.querySelector('img'), caption)) event.preventDefault();
   });
   document.getElementById('closeDialog')?.addEventListener('click', () => selectors.certificateDialog?.close());
   selectors.certificateDialog?.addEventListener('click', (event) => {

@@ -80,6 +80,7 @@
         <a class="nav-link" data-view="projects" href="?view=projects">Projects</a>
         <a class="nav-link" data-view="writeups" href="?view=writeups">Writeups</a>
         <a class="nav-link" data-view="research" href="?view=research">Research</a>
+        <a class="nav-link" data-view="certificates" href="?view=certificates">Certificates</a>
         <a class="nav-link" data-view="resume" href="?view=resume">CV</a>
         <a class="nav-link" data-view="contact" href="?view=contact">Contact</a>
       </nav>
@@ -242,14 +243,14 @@
   <footer class="site-footer shell">
     <p>Mathew Otieno Magundho</p>
     <nav aria-label="More portfolio pages">
-      <a href="?view=about">About</a><a href="?view=certificates">Certificates</a><a href="?view=challenges">CTFs</a><a href="?view=gallery">Gallery</a>
+      <a href="?view=about">About</a><a href="?view=challenges">CTFs</a><a href="?view=gallery">Gallery</a>
       <a href="https://github.com/Mathewrean">GitHub</a><a href="https://www.linkedin.com/in/mathewrean">LinkedIn</a>
     </nav>
   </footer>
 
-  <dialog id="certificateDialog">
+  <dialog id="certificateDialog" aria-label="Image preview" aria-describedby="dialogMeta">
     <button id="closeDialog" class="close-dialog" aria-label="Close">Close</button>
-    <img id="dialogImage" alt="Certificate full view" />
+    <img id="dialogImage" alt="" />
     <p id="dialogMeta"></p>
   </dialog>
   <dialog id="contentModal" class="markdown-dialog">

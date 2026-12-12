@@ -442,11 +442,13 @@ body.portfolio-app[data-theme="dark"] {
 .portfolio-app :is(.grid,.writeup-grid,.gallery-grid) { grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr)); }
 .portfolio-app .card { box-shadow:none; border-radius:.5rem; }
 .portfolio-app img { max-width:100%; }
-@media (max-width: 760px) {
+@media (max-width: 880px) {
   .portfolio-app .header-inner { min-height:4rem; flex-wrap:wrap; gap:.55rem; padding-block:.5rem; }
   .portfolio-app .mobile-nav-toggle { display:inline-flex; align-items:center; padding:.35rem .7rem; }
   .portfolio-app .site-nav { display:none; order:3; flex-basis:100%; }
   .portfolio-app .site-nav.open { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 760px) {
   .portfolio-app .featured-grid { grid-template-columns:1fr; }
 }
 @media (max-width: 480px) {
@@ -460,3 +462,8 @@ body.portfolio-app[data-theme="dark"] {
 .portfolio-app .gallery-media { display: block; }
 .portfolio-app .gallery-media img { display: block; }
 .portfolio-app .gallery-full-frame img { object-fit: contain; background: var(--surface); }
+
+/* Gallery and certificate thumbnails open the same in-page preview. */
+.portfolio-app .certificate-media { display: block; width: 100%; padding: 0; border: 0; background: transparent; color: inherit; cursor: zoom-in; }
+.portfolio-app .certificate-media img { display: block; }
+.portfolio-app .gallery-media { cursor: zoom-in; }
