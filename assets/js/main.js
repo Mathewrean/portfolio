@@ -225,26 +225,40 @@ function renderAbout(profile) {
 }
 
 function renderResume(data) {
-  try {
-    if (!selectors.resumeContent) return;
-    selectors.resumeContent.innerHTML = '';
-    data.highlights?.forEach((section) => {
-      const sectionEl = document.createElement('article');
-      sectionEl.className = 'section-highlight';
-      const header = document.createElement('h3');
-      header.textContent = section.section;
-      sectionEl.appendChild(header);
-      section.items.forEach((item) => {
-        const card = document.createElement('div');
-        card.className = 'resume-card';
-        card.innerHTML = `<h4>${item.title}</h4><p class="meta">${item.subtitle} • ${item.period}</p><p>${item.description}</p>`;
-        sectionEl.appendChild(card);
-      });
-      selectors.resumeContent.appendChild(sectionEl);
-    });
-    console.log('[RENDER] Resume rendered');
-  } catch(e) {
-    console.error('[RENDER] Resume render error:', e);
+  const container = selectors.resumeContent;
+  if (!container) return;
+  container.replaceChildren();
+
+  const cleanText = (value) => typeof value === 'string' ? value.trim() : '';
+  function appendText(parent, tag, value, className) {
+    const text = cleanText(value);
+    if (!text) return;
+    const el = document.createElement(tag);
+    if (className) el.className = className;
+    el.textContent = text;
+    parent.appendChild(el);
+  }
+
+  appendText(container, 'p', data?.summary, 'resume-summary');
+  const sections = Array.isArray(data?.highlights) ? data.highlights : [];
+  for (const section of sections) {
+    const heading = cleanText(section?.section);
+    if (!heading || !Array.isArray(section.items)) continue;
+    const sectionEl = document.createElement('article');
+    sectionEl.className = 'section-highlight';
+    appendText(sectionEl, 'h3', heading);
+    for (const item of section.items) {
+      const title = cleanText(item?.title);
+      if (!title) continue;
+      const card = document.createElement('div');
+      card.className = 'resume-card';
+      appendText(card, 'h4', title);
+      const metadata = [item.subtitle, item.period].map(cleanText).filter(Boolean);
+      appendText(card, 'p', metadata.join(' • '), 'meta');
+      appendText(card, 'p', item.description);
+      sectionEl.appendChild(card);
+    }
+    if (sectionEl.childElementCount > 1) container.appendChild(sectionEl);
   }
 }
 

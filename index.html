@@ -147,19 +147,18 @@
       <p id="aboutText" class="muted"></p>
     </section>
 
-    <section class="view-section" data-view="resume">
-      <h2>Resume</h2>
-      <p class="muted">Experience, training and skills, plus a cover letter for Junior Cybersecurity Analyst roles.</p>
+    <section class="view-section" data-view="resume" aria-labelledby="resume-title">
+      <h2 id="resume-title">Curriculum Vitae</h2>
       <div class="resume-actions">
         <a class="btn btn-primary" href="Mathew_Magundho_CV.pdf" download>Download CV PDF</a>
-        <a class="btn" href="assets/Mathew_Magundho_Junior_Cybersecurity_Analyst_Cover_Letter.pdf" download>Download Junior Cybersecurity Analyst cover letter</a>
+        <a class="btn" href="assets/Mathew_Magundho_Junior_Cybersecurity_Analyst_Cover_Letter.pdf" download>Download cybersecurity analyst cover letter</a>
       </div>
-      <figure class="resume-document" aria-labelledby="cv-title">
-        <figcaption id="cv-title">Original CV · Mathew Otieno Magundho</figcaption>
-        <iframe src="Mathew_Magundho_CV.pdf" class="resume-pdf" title="Original two-page CV for Mathew Otieno Magundho" loading="lazy"></iframe>
-        <p class="muted">If the preview is blank, <a href="Mathew_Magundho_CV.pdf" target="_blank" rel="noopener">open the original PDF in a new tab</a>.</p>
-      </figure>
       <div id="resumeContent" class="stack resume-content"></div>
+      <details class="resume-document">
+        <summary class="btn">Preview CV PDF</summary>
+        <p class="muted"><a href="Mathew_Magundho_CV.pdf" target="_blank" rel="noopener">Open the CV PDF in a new tab</a></p>
+        <iframe src="Mathew_Magundho_CV.pdf" class="resume-pdf" title="CV PDF for Mathew Otieno Magundho" loading="lazy"></iframe>
+      </details>
     </section>
 
     <section class="view-section" data-view="certificates">

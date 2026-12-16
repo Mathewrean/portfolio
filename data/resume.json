@@ -1,67 +1,39 @@
 {
   "cv_path": "Mathew_Magundho_CV.pdf",
   "cover_letter_path": "assets/Mathew_Magundho_Junior_Cybersecurity_Analyst_Cover_Letter.pdf",
+  "summary": "Final-year Computer Security and Forensics student at JOOUST seeking a junior cybersecurity analyst or IT operations role. Hands-on security work includes analysing logs and network traffic, investigating cloud sign-ins, and documenting digital evidence. Internship experience includes network support, backend development, and API testing.",
   "highlights": [
     {
-      "section": "Professional Summary",
+      "section": "Experience",
       "items": [
         {
-          "title": "Mathew Otieno Magundho",
-          "subtitle": "Junior Security Analyst and IT Operations Intern",
-          "period": "Nairobi, Kenya",
-          "description": "Final-stage BSc Computer Security and Digital Forensics student with hands-on experience in SOC-style monitoring, SIEM log analysis (Splunk), threat detection and digital forensics. Analyses network traffic with Wireshark and tshark and investigates incidents using packet captures and logs."
-        }
-      ]
-    },
-    {
-      "section": "Work Experience",
-      "items": [
-        {
-          "title": "Software Developer Intern (Academic Attachment)",
+          "title": "Software Development Intern",
           "subtitle": "Softclans Technologies Limited · South C, Nairobi",
           "period": "Jun 2026 – Aug 2026",
-          "description": "Developed Laravel backend services and controllers with input validation, built Next.js screens, and tested APIs and data flows for security and data integrity."
+          "description": "Built Laravel backend services and Next.js screens, implemented input validation, and tested API requests and data flows."
         },
         {
           "title": "IT Intern",
           "subtitle": "Systems Hub Limited · Nairobi",
           "period": "Jun 2025 – Aug 2025",
-          "description": "Assisted with Cat6 cable routing, switch configuration, and hardware troubleshooting."
+          "description": "Assisted with network cabling and switch configuration, imaged workstations, troubleshot hardware, and maintained IT asset records."
         }
       ]
     },
     {
-      "section": "Volunteer Experience",
+      "section": "Technical Skills",
       "items": [
         {
-          "title": "President, JOOUST ISACA Student Group",
-          "subtitle": "JOOUST",
-          "period": "May 2026 – Present",
-          "description": "Lead member training and campus cybersecurity events. Hosted Cyber Awareness Week 2026 and planned hands-on security walkthroughs and talks."
+          "title": "Security analysis and digital forensics",
+          "description": "Log and network traffic analysis with Splunk, Wireshark, and tshark; cloud sign-in investigations with AWS CloudTrail and Athena; security evidence documentation."
         },
         {
-          "title": "Campus Ambassador",
-          "subtitle": "CTFZone Labs · JOOUST",
-          "period": "Oct 2025 – Present",
-          "description": "Help organise CTF events, mentor 50+ students, and share packet-analysis and SIEM labs."
+          "title": "IT operations and networking",
+          "description": "Linux and Windows fundamentals, network troubleshooting, switch configuration, workstation imaging, and access control."
         },
         {
-          "title": "Congress Representative, School of Informatics",
-          "subtitle": "JOOUST",
-          "period": "Dec 2025 – Present",
-          "description": "Represent student interests and help organise student committee activities."
-        },
-        {
-          "title": "Technical Project Lead",
-          "subtitle": "Enactus JOOUST",
-          "period": "2024 – Present",
-          "description": "Developer on the team that presented at the 23rd National Expo."
-        },
-        {
-          "title": "Member, JOOUST ISACA Student Group",
-          "subtitle": "JOOUST",
-          "period": "2024 – 2025",
-          "description": "Conducted cybersecurity awareness sessions."
+          "title": "Software development and testing",
+          "description": "Python, Bash, SQL, REST API testing, Django, Laravel, Next.js, Git, and Docker."
         }
       ]
     },
@@ -69,10 +41,9 @@
       "section": "Education",
       "items": [
         {
-          "title": "BSc Computer Security and Digital Forensics",
+          "title": "BSc Computer Security and Forensics",
           "subtitle": "Jaramogi Oginga Odinga University of Science and Technology",
-          "period": "Sep 2023 – Present",
-          "description": ""
+          "period": "Sep 2023 – Present"
         },
         {
           "title": "Kenya Certificate of Secondary Education",
@@ -88,43 +59,46 @@
         {
           "title": "Cloud and Network Security Course",
           "subtitle": "CyberShujaa",
-          "period": "Sep 2026 – Ongoing",
-          "description": ""
+          "period": "Sep 2026 – Present"
         },
         {
           "title": "Security Analyst Course",
           "subtitle": "CyberShujaa",
-          "period": "Jan 2026 – Apr 2026",
-          "description": ""
+          "period": "Jan 2026 – Apr 2026"
         },
         {
           "title": "Ethical Hacker Course",
           "subtitle": "CyberShujaa and Cisco Networking Academy",
-          "period": "May 2025 – Aug 2025",
-          "description": ""
+          "period": "May 2025 – Aug 2025"
         }
       ]
     },
     {
-      "section": "Skills",
+      "section": "Leadership and Community",
       "items": [
         {
-          "title": "Cybersecurity",
-          "subtitle": "SOC operations and digital forensics",
-          "period": "",
-          "description": "SIEM, Splunk, threat detection, packet analysis, Wireshark, tshark, authentication and access control, vulnerability assessment, Kali Linux."
+          "title": "President, JOOUST ISACA Student Group",
+          "subtitle": "JOOUST",
+          "period": "May 2026 – Present",
+          "description": "Organise student training and campus cybersecurity events, including Cyber Awareness Week 2026. Previously contributed to awareness sessions as a member."
         },
         {
-          "title": "Technical",
-          "subtitle": "Networking and software development",
-          "period": "",
-          "description": "Linux administration, network security, REST APIs, Python, Bash, Django, PHP, Laravel, Next.js, Docker, database management and Git."
+          "title": "Campus Ambassador",
+          "subtitle": "CTFZone Labs · JOOUST",
+          "period": "Oct 2025 – Present",
+          "description": "Help organise campus CTF events and share packet analysis and SIEM exercises with students."
         },
         {
-          "title": "People skills",
-          "subtitle": "Teamwork and campus leadership",
-          "period": "",
-          "description": "Communication, public speaking, mentoring, critical thinking, problem solving and reflective listening."
+          "title": "Congress Representative, School of Informatics and Innovative Systems",
+          "subtitle": "JOOUST",
+          "period": "Dec 2025 – Present",
+          "description": "Represent student interests and help organise student committee activities."
+        },
+        {
+          "title": "Technical Project Lead",
+          "subtitle": "Enactus JOOUST",
+          "period": "2024 – Present",
+          "description": "Developed software with the team that presented at the 23rd National Expo."
         }
       ]
     }
