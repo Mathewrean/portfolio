@@ -1,38 +1,25 @@
-name: Ensure docs sync
+name: Verify static portfolio
 
 on:
   push:
     branches: [main]
+    paths:
+      - '**.html'
+      - '**.pdf'
+      - 'assets/**'
+      - 'content/**'
+      - 'data/**'
+      - 'scripts/check_static_site.py'
+      - '.github/workflows/ensure-docs-sync.yml'
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
-  sync-and-verify:
+  static-site:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
-      - name: Mirror docs assets
-        run: |
-          python3 scripts/sync_assets_from_docs.py
-      - name: Export DB content to docs/data
-        env:
-          PYTHONPATH: .
-        run: |
-          python3 scripts/export_db_to_docs.py
-      - name: Run API smoke tests
-        env:
-          PYTHONPATH: .
-        run: |
-          python3 scripts/check_public_endpoints.py
-      - name: Show working tree status
-        run: git status --short
-      - name: Fail if generated assets/data differ
-        run: |
-          if [ -n "$(git status --porcelain)" ]; then
-            echo "Exported JSON/assets differ from committed versions. Please commit the updated files."
-            git status --short
-            exit 1
-          fi
+      - name: Verify static site files
+        run: python3 scripts/check_static_site.py
