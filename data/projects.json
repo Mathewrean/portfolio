@@ -1,7 +1,7 @@
 [
   {
     "title": "Socstar: Log Collection and Forensic Investigation",
-    "description": "A defensive monitoring prototype that brings Windows and Linux events, application logs, system journals and firewall logs into one place. Network devices can forward syslog to an opt-in UDP receiver. A central collector normalises and stores events so analysts can investigate activity, build case timelines and link conclusions to evidence. The agent-to-collector pipeline and UDP receiver were verified locally; the expanded Windows channels still need testing on a Windows host. Socstar won the Cybersecurity & Data Protection category at the 2026 Nyanza Digital Summit.",
+    "description": "A defensive monitoring prototype that brings endpoint, application, and network logs into one place so analysts can investigate alerts and build evidence-linked timelines. It won the Cybersecurity & Data Protection category at the 2026 Nyanza Digital Summit.",
     "tags": [
       "Python",
       "FastAPI",
@@ -17,7 +17,7 @@
   },
   {
     "title": "KUPPET SIAYA Website",
-    "description": "A web application for KUPPET Siaya, built with Django, HTML, CSS, and JavaScript, providing information and resources for the community.",
+    "description": "A Django web portal for the KUPPET Siaya branch, designed to give members and the public a central place for branch information and resources.",
     "tags": [
       "Python",
       "Django",
@@ -32,7 +32,7 @@
   },
   {
     "title": "Flood-Guard: Flood Detection System",
-    "description": "A flood detection system using a Raspberry Pi, ultrasonic sensor, and camera module to monitor water levels and capture images during floods, providing real-time alerts.",
+    "description": "A flood-monitoring and early-warning project that combines water-level sensing and weather data to help communities identify rising flood risk.",
     "tags": [
       "Openweather",
       "Weather API",
@@ -45,7 +45,7 @@
   },
   {
     "title": "Rechiro: Fisher-to-Buyer Platform",
-    "description": "Low-code prototype showcased at the Huawei Siaya Hackathon and Enactus National Expo, enabling fishermen to share fresh catch data and coordinate with verified buyers.",
+    "description": "A Lake Victoria marketplace that helps fish sellers list their catch and connect directly with buyers. The project explores M-Pesa checkout and seller reporting.",
     "tags": [
       "E-Commerce",
       "Django",
@@ -55,5 +55,89 @@
     "live_url": "",
     "image_path": "assets/images/gallery/rechiro_logo.png",
     "date": "2025-11-18"
+  },
+  {
+    "title": "Postgraduate Submissions Tracker",
+    "description": "A Django portal that moves postgraduate work from concept to thesis, with separate workflows for students, supervisors, and coordinators.",
+    "tags": [
+      "Django",
+      "PostgreSQL",
+      "Academic workflows"
+    ],
+    "repo_url": "https://github.com/Mathewrean/PostgraduateTracker",
+    "live_url": "",
+    "image_path": ""
+  },
+  {
+    "title": "FastNet: Wi-Fi Billing and Network Operations",
+    "description": "A prototype for managing paid Wi-Fi access and monitoring connected devices. It combines a MikroTik gateway with M-Pesa checkout and a network dashboard; live billing is not yet verified.",
+    "tags": [
+      "MikroTik",
+      "M-Pesa",
+      "Network monitoring",
+      "Prototype"
+    ],
+    "repo_url": "",
+    "live_url": "",
+    "image_path": ""
+  },
+  {
+    "title": "Enactus JOOUST Website",
+    "description": "A responsive club website that presents Enactus projects, events, and joining information for students and partners.",
+    "tags": [
+      "HTML",
+      "Tailwind CSS",
+      "JavaScript"
+    ],
+    "repo_url": "https://github.com/Mathewrean/enactus_web",
+    "live_url": "",
+    "image_path": ""
+  },
+  {
+    "title": "Blue Economy: Sustainable Fishing Platform",
+    "description": "A collaborative Django project that connects fishing communities and shares resources on sustainable fishing practices.",
+    "tags": [
+      "Django",
+      "Sustainability",
+      "Collaboration"
+    ],
+    "repo_url": "https://github.com/Mathewrean/blue_economy",
+    "live_url": "",
+    "image_path": ""
+  },
+  {
+    "title": "Media Player",
+    "description": "A desktop media player project for opening and playing local audio and video files.",
+    "tags": [
+      "Python",
+      "Desktop utility"
+    ],
+    "repo_url": "https://github.com/Mathewrean/Media_Player_App",
+    "live_url": "",
+    "image_path": ""
+  },
+  {
+    "title": "Linux Video Downloader",
+    "description": "A PyQt utility with a desktop interface for saving videos on Linux.",
+    "tags": [
+      "Python",
+      "PyQt6",
+      "Desktop utility"
+    ],
+    "repo_url": "https://github.com/Mathewrean/Linux_youtube_downloader",
+    "live_url": "",
+    "image_path": ""
+  },
+  {
+    "title": "QR Generator",
+    "description": "A small Python utility that turns text or a URL into a QR image and saves it locally.",
+    "tags": [
+      "Python",
+      "Pillow",
+      "Utility"
+    ],
+    "repo_url": "https://github.com/Mathewrean/QR-Gnerator",
+    "live_url": "",
+    "image_path": ""
   }
 ]

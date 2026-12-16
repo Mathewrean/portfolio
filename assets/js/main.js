@@ -304,7 +304,7 @@ function renderProjects(list) {
   try {
     selectors.projectsGrid.innerHTML = list.map((project) => `
     <article class="card">
-      <img src="${project.image_path}" alt="${project.title}" loading="lazy" />
+      ${project.image_path ? `<img src="${project.image_path}" alt="${project.title}" loading="lazy" />` : ''}
       <h3>${project.title}</h3>
       <p>${project.description}</p>
       <p class="meta">${project.tags.join(', ')}</p>
