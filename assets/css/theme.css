@@ -394,9 +394,28 @@ body.portfolio-app[data-theme="light"] {
   --bg:#f4f3ee; --surface:#faf9f5; --surface-2:#fffefa; --text:#192822; --muted:#4b5c53;
   --line:#cbd4c9; --accent:#205743; --accent-2:#205743; --sky:#dce9df; --sky-deep:#c8e2d2;
 }
-body.portfolio-app[data-theme="dark"] {
-  --bg:#14201b; --surface:#1b2922; --surface-2:#22332b; --text:#f4f3ed; --muted:#bfcfc4;
-  --line:#43584c; --accent:#a0d7bd; --accent-2:#a0d7bd; --sky:#274334; --sky-deep:#b2ddc7;
+/* Dark mode uses solid, neutral surfaces with a restrained green accent. */
+body.portfolio-app[data-theme="dark"],
+body[data-page="writeup"][data-theme="dark"] {
+  color-scheme: dark;
+  --bg:#14191d; --surface:#1b2228; --surface-2:#242d34; --text:#eef2f4; --muted:#becad0;
+  --line:#465760; --accent:#a5d8c3; --accent-2:#a5d8c3; --sky:#283d37; --sky-deep:#a5d8c3;
+  background: var(--bg);
+}
+body.portfolio-app[data-theme="dark"] :is(.tab-btn.active, .chip, .most-read a) {
+  color: var(--text);
+  border-color: var(--line);
+}
+body.portfolio-app[data-theme="dark"] .mail-form {
+  background: var(--surface);
+  border-color: var(--line);
+}
+body.portfolio-app[data-theme="dark"] :is(input, select, textarea) {
+  background: var(--surface-2) !important;
+  color: var(--text) !important;
+}
+body[data-page="writeup"][data-theme="dark"] .article-body {
+  background: var(--surface);
 }
 .portfolio-app .shell { width:min(100% - 2 * clamp(1rem,5vw,4rem), 71rem); margin-inline:auto; }
 .portfolio-app .site-header { border-bottom:1px solid var(--line); background:var(--bg); }
