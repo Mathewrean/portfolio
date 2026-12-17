@@ -132,16 +132,19 @@
     return res.json();
   }
 
-  function shareLink(slug) {
-    const path = url(`writeup.html?slug=${encodeURIComponent(slug)}`);
-    return new URL(path, window.location.href).href;
+  function articlePath(item) {
+    return url(item.page_path || `writeup.html?slug=${encodeURIComponent(item.slug)}`);
+  }
+
+  function shareLink(item) {
+    return new URL(articlePath(item), window.location.href).href;
   }
 
   function card(item, stats) {
     const cover = item.cover
       ? `<img class="badge" src="${url(item.cover)}" alt="" />`
       : '';
-    return `<a class="writeup-card" href="${url('writeup.html')}?slug=${encodeURIComponent(item.slug)}">
+    return `<a class="writeup-card" href="${articlePath(item)}">
       ${cover}
       <span class="chip">${escapeHtml(item.category)}</span>
       <h3>${escapeHtml(item.title)}</h3>
@@ -197,7 +200,7 @@
     if (box) {
       box.innerHTML = ranked.map((item) => {
         const s = stats(item.slug);
-        return `<a href="${url('writeup.html')}?slug=${encodeURIComponent(item.slug)}"><strong>${escapeHtml(item.title)}</strong><div class="statline"><span>${s.views} reads</span></div></a>`;
+        return `<a href="${articlePath(item)}"><strong>${escapeHtml(item.title)}</strong><div class="statline"><span>${s.views} reads</span></div></a>`;
       }).join('');
     }
   }
@@ -253,7 +256,7 @@
   async function mountArticle() {
     const root = document.getElementById('article');
     const params = new URLSearchParams(location.search);
-    const slug = params.get('slug');
+    const slug = document.body.dataset.articleSlug || params.get('slug');
     const catalog = await loadCatalog();
     const item = catalog.items.find((entry) => entry.slug === slug) || catalog.items[0];
     if (!item) {
@@ -262,27 +265,27 @@
     }
     document.title = `${item.title} · Mathewrean`;
     const description = String(item.excerpt || item.title).replace(/\s+/g, ' ').trim();
-    const link = shareLink(item.slug);
-    const imagePath = item.cover || 'assets/images/profile.jpeg';
+    const link = shareLink(item);
+    const imagePath = item.share_image || item.cover || 'assets/images/profile.jpeg';
     const image = /^https?:\/\//i.test(imagePath)
       ? imagePath
       : new URL(url(imagePath), window.location.href).href;
     document.querySelector('meta[name="description"]')?.setAttribute('content', description);
     document.querySelector('link[rel="canonical"]')?.setAttribute('href', link);
     [
-      ['og:title', `${item.title} · Mathewrean`],
+      ['og:title', item.title],
       ['og:description', description],
       ['og:url', link],
       ['og:image', image],
       ['og:type', 'article'],
       ['article:published_time', item.date || ''],
       ['article:section', item.category || ''],
-      ['twitter:title', `${item.title} · Mathewrean`],
+      ['twitter:title', item.title],
       ['twitter:description', description],
       ['twitter:image', image],
       ['keywords', [...new Set([item.category, ...(item.tags || [])].filter(Boolean))].join(', ')],
     ].forEach(([name, value]) => {
-      const property = name === 'keywords' ? 'name' : 'property';
+      const property = name === 'keywords' || name.startsWith('twitter:') ? 'name' : 'property';
       document.querySelector(`meta[${property}="${name}"]`)?.setAttribute('content', value);
     });
     const schema = {

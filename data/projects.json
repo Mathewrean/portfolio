@@ -14,7 +14,8 @@
     "live_url": "",
     "image_path": "assets/images/gallery/socstar.svg",
     "date": "2026-12-11",
-    "case_study_slug": "socstar-home-lab"
+    "case_study_slug": "socstar-home-lab",
+    "case_study_page": "socstar-home-lab.html"
   },
   {
     "title": "KUPPET SIAYA Website",
