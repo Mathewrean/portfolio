@@ -1,3 +1,5 @@
+[Read the full lab report (PDF)](content/writeups/reports/keep-secrets-out-of-git.pdf)
+
 # Keep Secrets Out of Git
 
 *Lab platform: LabEx · Completed as part of the CyberShujaa training programme*
