@@ -126,6 +126,51 @@
       "reading_minutes": 8
     },
     {
+      "slug": "tcp-ip-osi-models",
+      "title": "Examine TCP/IP and OSI Models in Action",
+      "category": "Cisco Packet Tracer",
+      "tags": [
+        "TCP/IP",
+        "OSI",
+        "Packet Analysis"
+      ],
+      "excerpt": "Tracing HTTP, DNS, and ARP through the network layers in Cisco Packet Tracer.",
+      "difficulty": "Lab report",
+      "date": "2026-12-17",
+      "md_path": "content/writeups/tcp-ip-osi-models.md",
+      "reading_minutes": 8
+    },
+    {
+      "slug": "switch-router-configuration",
+      "title": "Build a Switch and Router Network",
+      "category": "Cisco Packet Tracer",
+      "tags": [
+        "Routing",
+        "Switching",
+        "IPv6"
+      ],
+      "excerpt": "Configuring IPv4 and IPv6 on a simulated network and verifying end-to-end connectivity.",
+      "difficulty": "Lab report",
+      "date": "2026-12-17",
+      "md_path": "content/writeups/switch-router-configuration.md",
+      "reading_minutes": 8
+    },
+    {
+      "slug": "packet-tracer-wlan",
+      "title": "Packet Tracer Lab: WLAN Configuration",
+      "category": "Cisco Packet Tracer",
+      "tags": [
+        "Wi-Fi",
+        "WLAN",
+        "RADIUS"
+      ],
+      "excerpt": "Configuring a home wireless router and a controller-based WLAN in Cisco Packet Tracer.",
+      "difficulty": "Lab report",
+      "date": "2026-12-17",
+      "md_path": "content/writeups/packet-tracer-wlan.md",
+      "reading_minutes": 8
+    },
+    {
       "slug": "linux-concurrent-wifi-hotspot",
       "title": "One Wi-Fi Radio, Two Jobs: Running Wi-Fi and a Hotspot Together on Linux",
       "category": "Research",
