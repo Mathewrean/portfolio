@@ -1,3 +1,5 @@
+[Read the full lab report (PDF)](content/writeups/reports/site-to-site-ipsec-verification.pdf)
+
 # Configure and Verify a Site-to-Site IPsec VPN
 
 *Lab platform: Cisco Packet Tracer · Completed as part of the CyberShujaa training programme*

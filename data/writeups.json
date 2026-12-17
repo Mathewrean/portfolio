@@ -111,6 +111,21 @@
       "md_path": "content/writeups/cybershujaa-site-to-site-ipsec-verification.md"
     },
     {
+      "slug": "packet-tracer-vlan-switch-security",
+      "title": "Packet Tracer Lab: Switch Security Configuration",
+      "category": "Cisco Packet Tracer",
+      "tags": [
+        "Networking",
+        "VLANs",
+        "Switch Security"
+      ],
+      "excerpt": "Configuring VLANs, port security, DHCP snooping and BPDU Guard in Cisco Packet Tracer.",
+      "difficulty": "Lab report",
+      "date": "2026-12-17",
+      "md_path": "content/writeups/packet-tracer-vlan-switch-security.md",
+      "reading_minutes": 8
+    },
+    {
       "slug": "linux-concurrent-wifi-hotspot",
       "title": "One Wi-Fi Radio, Two Jobs: Running Wi-Fi and a Hotspot Together on Linux",
       "category": "Research",
