@@ -14,6 +14,23 @@
   ],
   "items": [
     {
+      "slug": "socstar-home-lab",
+      "title": "Building and Testing Socstar in My Home Lab",
+      "category": "Blue Team",
+      "tags": [
+        "Socstar",
+        "SIEM",
+        "Windows Event Log",
+        "Linux",
+        "Digital Forensics"
+      ],
+      "difficulty": "Case study",
+      "date": "2026-12-17",
+      "excerpt": "Why I paused Wazuh, how I built the Socstar monitoring pipeline, and what the Windows and Linux lab tests proved.",
+      "md_path": "content/writeups/socstar-home-lab.md",
+      "reading_minutes": 6
+    },
+    {
       "slug": "cybershujaa-aws-console-signin-investigation",
       "title": "Investigating Suspicious AWS Console Sign-ins with CloudTrail and Athena",
       "tags": [

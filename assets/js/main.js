@@ -311,6 +311,7 @@ function renderProjects(list) {
       <p>
         ${project.repo_url ? `<a class="btn" href="${project.repo_url}" target="_blank" rel="noopener">Repository</a>` : ''}
         ${project.live_url ? `<a class="btn" href="${project.live_url}" target="_blank" rel="noopener">Live</a>` : ''}
+        ${project.case_study_slug ? `<a class="btn" href="writeup.html?slug=${encodeURIComponent(project.case_study_slug)}">Read case study</a>` : ''}
       </p>
     </article>
   `).join('');
