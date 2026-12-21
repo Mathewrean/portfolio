@@ -143,3 +143,7 @@ Do not recompress or edit files under `assets/images/`.
 - Keep absolute paths out of CSS/JS; rely on the `repo-base-path` meta tag and `buildUrl` helper.
 - If you want a GitHub-backed admin workflow, implement GitHub Contents API calls in `assets/js/admin.js` and guard them with stored credentials (no PATs in source).
 - Before pushing, run `python3 -m http.server` locally and walk through every tab (Home, About, Resume, Certificates, Projects, Challenges, Contact, Gallery, Research) plus modal content to ensure there are no fetch errors.
+
+### Daily Build Log
+
+Add each public entry to `build-log.html` as a short dated article, newest first. Cover what changed, what was verified and what is still pending. Link to public evidence instead of copying logs or publishing credentials, personal details or private work. The print button and browser print dialog print the latest article only; previous entries remain available on the page.
