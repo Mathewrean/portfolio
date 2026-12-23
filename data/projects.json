@@ -33,14 +33,19 @@
     "date": "2025-05-10"
   },
   {
-    "title": "Flood-Guard: Flood Detection System",
-    "description": "A flood-monitoring and early-warning project that combines water-level sensing and weather data to help communities identify rising flood risk.",
+    "title": "FloodGuard: Geospatial Flood Risk and Early Warning",
+    "description": "Working pilot for Kenya (December 2026), supporting SDGs 11 and 13. Live rainfall forecasts were tested across all 47 counties, alongside modelled river discharge at 12 reference points in six drainage basins. The GIS dashboard supports location-based screening; a phone location test, live road-routing request and email delivery test passed. Gemini was tested as an optional advisory component, not a warning decision-maker. Forecast accuracy against observed floods, local risk coverage, alternative road routes and handset SMS delivery still require validation. Public warning delivery remains disabled.",
     "tags": [
-      "Openweather",
-      "Weather API",
-      "Groq AI"
+      "Python",
+      "Django",
+      "PostGIS",
+      "Leaflet GIS",
+      "Open-Meteo",
+      "Gemini",
+      "Data analytics",
+      "Pilot"
     ],
-    "repo_url": "https://github.com/Mathewrean/floodguard",
+    "repo_url": "https://github.com/Mathewrean/floodguard/tree/review/forecast-alert-verification",
     "live_url": "",
     "image_path": "assets/images/gallery/Flood-Guard.png",
     "date": "2025-07-22"
