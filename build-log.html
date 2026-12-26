@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Short, verified project updates from Mathew Otieno Magundho.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Build Log | Mathew Otieno Magundho</title>
+  <link rel="canonical" href="https://mathewrean.github.io/portfolio/build-log.html">
+  <link rel="stylesheet" href="assets/css/build-log.css">
+  <script src="assets/js/build-log.js" defer></script>
+</head>
+<body>
+  <header>
+    <a href="./">← Portfolio</a>
+    <button type="button" id="print-latest" hidden>Print latest entry</button>
+  </header>
+  <main>
+    <p class="author">Mathew Otieno Magundho</p>
+    <h1>Build Log</h1>
+    <p class="intro">A short record of what I built, what I verified, and what still needs testing.</p>
+    <!-- Add new entries here, newest first. The first entry is the one printed. -->
+    <article id="2026-12-21" aria-labelledby="entry-2026-12-21">
+      <p class="date"><time datetime="2026-12-21">21 December 2026</time> · Kenya time</p>
+      <h2 id="entry-2026-12-21">FloodGuard: weather data and road checks</h2>
+      <p>I updated FloodGuard to show a rainfall forecast at one representative point in each of Kenya’s 47 counties. The live feed returned data for all 47 points. Nine end-to-end tests passed, including checks that routes are flagged when they cross a mapped hazard and that missing data is shown as unknown. Gemini responded in the local pilot; public alerts stayed off.</p>
+      <p><strong>Next:</strong> Verify phone GPS, live road routing and SMS delivery before a public trial.</p>
+      <p class="evidence"><a href="https://github.com/Mathewrean/floodguard/tree/review/forecast-alert-verification">Review the FloodGuard changes</a></p>
+    </article>
+  </main>
+</body>
+</html>

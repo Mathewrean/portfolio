@@ -1,0 +1,75 @@
+:root {
+  color-scheme: light dark;
+  --bg: #f6f6f0;
+  --panel: #fff;
+  --ink: #172620;
+  --muted: #43564a;
+  --border: #cad4c9;
+  --accent: #175c42;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #141c18;
+    --panel: #1a2520;
+    --ink: #eef6ef;
+    --muted: #bacbc0;
+    --border: #495c51;
+    --accent: #a3d9b7;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0 auto;
+  max-width: 49rem;
+  padding: 1.25rem clamp(1rem, 4vw, 2.5rem) 2rem;
+  font: 1rem/1.6 system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+}
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  flex-wrap: wrap;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border);
+}
+main { margin-top: clamp(1.5rem, 6vw, 3rem); }
+p { margin: 0 0 .8rem; max-width: 68ch; }
+a { color: var(--accent); text-underline-offset: .2em; }
+button {
+  font: inherit;
+  color: var(--accent);
+  background: var(--panel);
+  border: 1px solid currentColor;
+  border-radius: .45rem;
+  padding: .45rem .8rem;
+  cursor: pointer;
+}
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+h1, h2 { font-family: Georgia, serif; line-height: 1.2; margin: .2rem 0 .8rem; }
+h1 { font-size: clamp(2rem, 7vw, 3.75rem); }
+h2 { font-size: clamp(1.35rem, 4.5vw, 1.9rem); }
+.author, .date { color: var(--muted); font-size: .9rem; letter-spacing: .02em; }
+.intro { color: var(--muted); }
+article {
+  margin-top: 1.4rem;
+  padding: clamp(1rem, 4vw, 1.8rem);
+  border: 1px solid var(--border);
+  border-left: .24rem solid var(--accent);
+  border-radius: .5rem;
+  background: var(--panel);
+}
+article > :last-child { margin-bottom: 0; }
+@page { margin: 18mm; size: A4; }
+@media print {
+  :root { color-scheme: light; }
+  body { padding: 0; max-width: none; background: #fff; color: #000; font: 11pt/1.5 Georgia, serif; }
+  header, .intro, .evidence, article ~ article { display: none; }
+  main { margin: 0; }
+  h1 { font-size: 22pt; }
+  h2 { font-size: 16pt; }
+  .author, .date { color: #000; }
+  article { border: 0; border-top: 1px solid #000; border-radius: 0; padding: 10pt 0 0; break-inside: avoid; background: #fff; }
+}
